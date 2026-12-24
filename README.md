@@ -6,7 +6,7 @@
   <p>Lilt shows the Spotify song you're playing <em>and the line you're hearing right now</em> on Discord Rich Presence, in sync with the music.</p>
   <p>
     <a href="https://github.com/ady-exe/lilt/releases/latest"><img alt="Download for Windows" src="https://img.shields.io/badge/download-Windows%2010%20%7C%2011-ff5f8f?style=flat-square&labelColor=1c1d22"></a>
-    <img alt="Version" src="https://img.shields.io/badge/version-1.0.0-a78bfa?style=flat-square&labelColor=1c1d22">
+    <img alt="Version" src="https://img.shields.io/badge/version-1.1.0-a78bfa?style=flat-square&labelColor=1c1d22">
     <img alt="Licence" src="https://img.shields.io/badge/licence-freeware%20%C2%B7%20source%20private-ffb56b?style=flat-square&labelColor=1c1d22">
   </p>
 </div>
@@ -18,6 +18,7 @@
 **[⬇ Download Lilt.exe](https://github.com/ady-exe/lilt/releases/latest/download/Lilt.exe)** &nbsp;·&nbsp; [All releases](https://github.com/ady-exe/lilt/releases) &nbsp;·&nbsp; [SHA-256 checksum](https://github.com/ady-exe/lilt/releases/latest/download/SHA256SUMS.txt)
 
 - **Windows 10 or 11 (64-bit).** One file of about 89 MB (it bundles its own runtime) — no installer, no admin rights, nothing else to install.
+- **Works with a free Spotify account.** No Spotify Premium, no Spotify Developer app, no Spotify login. Lilt reads what the Spotify **desktop app** is playing on the same PC through Windows' own media controls.
 - **Check the download (optional).** In PowerShell run `Get-FileHash .\Lilt.exe -Algorithm SHA256` and compare the result with `SHA256SUMS.txt`.
 - **Unsigned app.** Lilt has no paid code-signing certificate, so Windows SmartScreen may say *"Windows protected your PC"*. Choose **More info → Run anyway**.
 
@@ -33,7 +34,7 @@ New to Lilt? Open **[guide.md](guide.md)** for a step-by-step setup walkthrough 
 
 - **Title** — `Blinding Lights — The Weeknd`
 - **Status line** — the lyric you're hearing at that moment, e.g. `I've been on my own for long enough`
-- **Album art** with the album name on hover, plus an optional **Listen on Spotify** button
+- **Album art** with the album name on hover when a confident artwork match is found, plus an optional **Listen on Spotify** button
 - **Elapsed / remaining progress bar** that stays accurate between updates
 - **Paused?** The current line stays up without a progress bar (you can turn this off)
 
@@ -43,7 +44,7 @@ Lilt keeps a single activity up to date, so your profile stays clean and reads l
 
 > **First time here?** Follow the step-by-step walkthrough in **[guide.md](guide.md)** — every click, screenshot, a checklist and fixes for the most common snags.
 
-Lilt runs entirely on your PC. You need two free IDs so it can talk to Spotify and Discord on your behalf. Neither is a password, and both stay on your computer.
+Lilt runs entirely on your PC. You need **one** free ID — the Discord Application ID — plus the Spotify desktop app playing on this PC. Nothing is a password, and nothing leaves your computer except the song details needed for lyric and artwork lookups.
 
 ### 1. Discord (about a minute)
 
@@ -52,15 +53,13 @@ Lilt runs entirely on your PC. You need two free IDs so it can talk to Spotify a
 3. In the Lilt dashboard, paste it under **Connections → Discord Application ID** and press **Save changes**.
 4. Keep the **Discord desktop app** open and signed in on the same PC. No bot, no token, no login.
 
-### 2. Spotify (about two minutes)
+### 2. Spotify desktop app (no setup inside Lilt)
 
-1. Open the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard) → **Create app**. Any name and description will do; tick **Web API**.
-2. Add this **Redirect URI** exactly: `http://127.0.0.1:43820/callback` → **Save**.
-3. Open your new app → **Settings** → copy the **Client ID**.
-4. In Lilt, paste it under **Connections → Spotify Client ID**, press **Save changes**, then **Connect Spotify** and approve access in the browser tab that opens.
-5. Press play on a song in Spotify. The dashboard comes alive and Discord updates within a few seconds.
+1. Install the **Spotify desktop app** on the same PC and sign in with a **free or Premium** Spotify account.
+2. Start a song **in the desktop app on this PC**. Lilt picks it up automatically within a couple of seconds — there is no Spotify button to press, no Client ID to paste and no browser login.
+3. Keep the Spotify desktop app open while you listen. Playback on your phone, another computer, a smart speaker or the Spotify web player isn't visible to Lilt.
 
-> The Redirect URI must match character for character (including `http`, `127.0.0.1` and `/callback`). If you launch Lilt with a different `LILT_PORT`, use that port in the Redirect URI too.
+There is **no Spotify Developer app, Redirect URI or Spotify login** in version 1.1.0. A free account is all you need; ads simply hide the status until the music resumes.
 
 ### 3. Make sure Discord shows activities
 
@@ -68,25 +67,28 @@ In Discord: **User Settings → Activity Privacy** → enable *"Share your detec
 
 ## The dashboard
 
-- **Now playing card** — album art, title, artist, the live lyric line, a smooth progress bar, and a small note telling you whether it's live on Discord or waiting for a free update slot.
-- **Connections** — the two IDs, the Redirect URI with a copy button, Connect / Reconnect / Disconnect Spotify, Test Discord status and Reconnect Discord.
+- **Now playing card** — album art (when matched), title, artist, the live lyric line, a smooth progress bar, and a small note telling you whether it's live on Discord or waiting for a free update slot.
+- **Connections** — your Discord Application ID, a note about what Spotify desktop is doing, **Test Discord status** and **Reconnect Discord**.
 - **Preferences**
   - **Show while paused** — keep the current line up while playback is paused.
   - **"Listen on Spotify" button** — add the button to the Discord activity.
-  - **Clickable song and artwork** — clicking the title or cover on Discord opens the track in Spotify.
+  - **Clickable song and artwork** — clicking the title or cover on Discord opens a Spotify search for the song.
   - **Instrumental text** — what to show during intros, breaks and instrumental tracks (default `♪ ♪`).
   - **Lyric delay (ms)** — positive values show lyrics later, negative values show them earlier (±5000 ms), for when Spotify and LRCLIB disagree slightly.
 
-Your settings and Spotify sign-in are stored in `%APPDATA%\Lilt` and nowhere else.
+Your settings are stored in `%APPDATA%\Lilt\config.json` and nowhere else.
 
 ## Good to know
 
 - **Lyrics come from [LRCLIB](https://lrclib.net)**, a free community database of synced lyrics. Lilt searches by title, artist and track length and picks the closest match. If LRCLIB has no synced lyrics for a song, the status line says *Lyrics not available* (or your instrumental text) until the next song.
-- **Ads, private sessions and silence clear the status** until music comes back. Lyrics from the current song are cached, so returning to it is instant.
+- **Cover art is a bonus, not a guarantee.** Lilt looks the track up in Apple's public iTunes Search API and only uses a cover when the title and artist both match confidently. If there's no match — a very new or niche track, for example — the app still shows the song and lyric with a fallback music-note icon.
+- **Links open a Spotify search.** Windows' media session exposes the song title and artist but not Spotify's track ID, so the **Listen on Spotify** button and clickable title/artwork open `open.spotify.com/search/…` for that song instead of a direct track page.
+- **Spotify desktop on this PC only.** Lilt follows the Windows media session of the Spotify desktop app on the same PC as Discord. Phone, web-player and other-device playback won't show up.
+- **Ads, a closed Spotify app and silence clear the status** until music comes back. Lyrics and artwork from the current song are cached, so returning to it is instant.
 - **Discord limits apps to 5 activity updates per 20 seconds.** Lilt handles this for you: when the limit is full it waits for the next free slot and sends whichever line is current *then*. During very fast lyrics a line may stay up a bit longer instead of the status lagging behind the music.
 - **Seeking and pausing** are picked up within a couple of seconds. A new song holds the previous status briefly (up to 1.5 s) while its lyrics load, so the activity doesn't flash a placeholder unnecessarily.
 - **Podcasts** can appear as the current item, but synced lyrics exist only for music tracks.
-- **Spotify session expired?** Press **Connect Spotify** again. If you replace your Spotify app or Client ID, Lilt signs out automatically so the old tokens can't be mixed with the new app.
+- **Upgrading from 1.0.0?** Replace `Lilt.exe`; your Discord Application ID and preferences are kept. The old Spotify Client ID in `config.json` is ignored and the old `secrets.json` sign-in file is deleted automatically. You no longer need the Spotify Developer app or Spotify login.
 
 ## Privacy
 
@@ -94,12 +96,12 @@ Lilt is local-first. There is no Lilt account, no Lilt server and no analytics.
 
 | What | Where it goes |
 | --- | --- |
-| Spotify playback & account | Spotify Web API (`api.spotify.com`, `accounts.spotify.com`) — read-only "currently playing" scope, sign-in with PKCE so no client secret is involved |
+| Spotify playback | Stays on your PC — read locally from the Spotify desktop app's Windows media session. Lilt never contacts Spotify's servers and has no Spotify login or tokens. |
 | Lyrics lookup | LRCLIB (`lrclib.net`) — song title, artist, album and length are sent to find lyrics |
+| Cover art lookup | Apple iTunes Search API (`itunes.apple.com`) — song title and artist are sent to look for cover art; the matched image itself is loaded from Apple's image servers |
 | Discord status | Your local Discord desktop app, through its own IPC pipe — nothing leaves your PC for this |
-| Album art | Loaded by Discord from the artwork URL Spotify provides |
 
-Your Spotify tokens are stored in `%APPDATA%\Lilt\secrets.json` on your PC. The dashboard runs on `127.0.0.1` only, rejects requests from other websites, and never sends tokens to the browser.
+The dashboard runs on `127.0.0.1` only and rejects requests from other websites. `%APPDATA%\Lilt` holds just your `config.json` and `lilt.log`; any old Spotify sign-in file from version 1.0.0 is removed on launch.
 
 ## Troubleshooting
 
@@ -108,26 +110,28 @@ Your Spotify tokens are stored in `%APPDATA%\Lilt\secrets.json` on your PC. The 
 | Browser doesn't open | Go to `http://127.0.0.1:43820` yourself. If Lilt was already running, the new launch just opens the existing dashboard. |
 | Discord says **Open Discord** | Start the Discord **desktop** app and sign in; the browser version can't show Rich Presence. Then press **Reconnect Discord**. |
 | Discord says **Connected** but nothing shows | Check Activity Privacy in Discord (see [step 3](#3-make-sure-discord-shows-activities)), turn off Spotify's own Discord status, and try **Test Discord status**. |
-| Spotify says **Invalid redirect URI** | Add `http://127.0.0.1:43820/callback` exactly to your Spotify app's Redirect URIs and save it. |
-| Spotify login fails with *client* or *session expired* | Re-copy the Client ID from the Spotify dashboard, save, and press **Connect Spotify** again. |
+| Spotify pill says **Open Spotify** | Open the Spotify desktop app on this PC and play a song. Playback from your phone or another device isn't visible. |
+| Spotify pill says **Problem** | Lilt couldn't read Windows' media session. Hover the pill for the message, restart Lilt, and check `%APPDATA%\Lilt\lilt.log` if it continues. |
+| No cover art, only the music-note icon | Lilt found no confident cover-art match for that track; song, lyric and progress still work. |
 | **Lyrics not available** | LRCLIB has no synced lyrics for that track. Instrumentals and podcasts never have lyrics. |
 | Status is behind or ahead of the music | Adjust **Lyric delay** in Preferences. |
-| Port 43820 is already used by something else | Launch with another port, e.g. `set LILT_PORT=43821 && Lilt.exe` (PowerShell: `$env:LILT_PORT=43821; .\Lilt.exe`), and add `http://127.0.0.1:43821/callback` to your Spotify app. |
-| Want a clean slate | Close Lilt and delete `%APPDATA%\Lilt`; you'll reconnect Spotify on the next launch. |
+| Port 43820 is already used by something else | Launch with another port, e.g. `set LILT_PORT=43821 && Lilt.exe` (PowerShell: `$env:LILT_PORT=43821; .\Lilt.exe`). No Spotify setting needs changing. |
+| Want a clean slate | Close Lilt and delete `%APPDATA%\Lilt`; you'll only need to paste your Discord Application ID again. |
 
 Still stuck? `%APPDATA%\Lilt\lilt.log` has a short, plain-text history of what Lilt tried to do.
 
 ## How it works
 
 ```
- Spotify  ──(currently playing, every 2 s)──▶  Lilt  ──(lyrics lookup)──▶  LRCLIB
-                                                │
-                                                ├── picks the current synced line
-                                                ├── (checks for seeks and pauses)
-                                                └──▶  Discord (local IPC)  ──▶  your status
+  Spotify desktop app  ──▶  Windows media session  ──▶  Lilt  ──(lyrics lookup)──▶  LRCLIB
+                                                       │
+                                                       ├── picks the current synced line
+                                                       ├── (checks for seeks and pauses)
+                                                       ├── (artwork lookup)──▶  Apple iTunes Search
+                                                       └──▶  Discord (local IPC)  ──▶  your status
 ```
 
-Lilt asks Spotify what's playing every two seconds, extrapolates the playback position between answers, finds synced lyrics on LRCLIB (and remembers them for the songs you've played), works out which line belongs to the current moment, and pushes it to Discord when an update slot is free. Learn more about the [Spotify Web API](https://developer.spotify.com/documentation/web-api) and [Discord Rich Presence](https://discord.com/developers/docs/rich-presence/overview).
+Lilt reads the Spotify desktop app's playback from Windows' media controls several times a second, extrapolates the playback position between readings, finds synced lyrics on LRCLIB (and remembers them for the songs you've played), works out which line belongs to the current moment, and pushes it to Discord when an update slot is free. Cover art is looked up separately and shown only when it matches. Learn more about [Discord Rich Presence](https://discord.com/developers/docs/rich-presence/overview).
 
 ## About this repository
 
@@ -135,8 +139,8 @@ Lilt asks Spotify what's playing every two seconds, extrapolates the playback po
 
 - **Inspired by** the idea of [Statusify](https://github.com/KurepaBoss/Statusify) — Lilt is an independent project with its own design, code and features.
 - **Setup help** — [guide.md](guide.md) explains every step from download to your first lyric.
-- **Built with** TypeScript, Node.js, [LRCLIB](https://lrclib.net) and Discord's local Rich Presence IPC. No Spotify, Discord or LRCLIB affiliation; all trademarks belong to their owners.
-- **Version 1.0.0** — Windows 10/11 64-bit. Found a bug? [Open an issue](https://github.com/ady-exe/lilt/issues) and mention your Windows version, what you were playing and what the dashboard showed.
+- **Built with** TypeScript, Node.js, [LRCLIB](https://lrclib.net) and Discord's local Rich Presence IPC. No Spotify, Discord, Apple or LRCLIB affiliation; all trademarks belong to their owners.
+- **Version 1.1.0** — Windows 10/11 64-bit. Works with a free Spotify account — no Premium, no Spotify Developer app, no Spotify login. Found a bug? [Open an issue](https://github.com/ady-exe/lilt/issues) and mention your Windows version, what you were playing and what the dashboard showed.
 
 ---
 
