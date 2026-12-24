@@ -23,6 +23,8 @@
 
 Double-click **Lilt.exe**. A small console window opens and your browser shows the dashboard at `http://127.0.0.1:43820`. Keep the console window open while you listen; closing it stops Lilt (and clears your Discord status). To start Lilt with Windows, put a shortcut to `Lilt.exe` in your Startup folder (`Win+R` → `shell:startup`).
 
+New to Lilt? Open **[guide.md](guide.md)** for a step-by-step setup walkthrough with pictures.
+
 ## What you get on Discord
 
 ![Illustration of how Lilt looks on Discord](docs/discord.png)
@@ -38,6 +40,8 @@ Double-click **Lilt.exe**. A small console window opens and your browser shows t
 Lilt keeps a single activity up to date, so your profile stays clean and reads like a tiny lyric screen.
 
 ## Set up
+
+> **First time here?** Follow the step-by-step walkthrough in **[guide.md](guide.md)** — every click, screenshot, a checklist and fixes for the most common snags.
 
 Lilt runs entirely on your PC. You need two free IDs so it can talk to Spotify and Discord on your behalf. Neither is a password, and both stay on your computer.
 
@@ -130,6 +134,7 @@ Lilt asks Spotify what's playing every two seconds, extrapolates the playback po
 **Lilt is freeware, not open source.** You can download and use the app for free, but the source code is kept private; this repository only contains the documentation, licence and ready-to-run releases. Please don't redistribute or modify the app except as allowed in the [LICENSE](LICENSE).
 
 - **Inspired by** the idea of [Statusify](https://github.com/KurepaBoss/Statusify) — Lilt is an independent project with its own design, code and features.
+- **Setup help** — [guide.md](guide.md) explains every step from download to your first lyric.
 - **Built with** TypeScript, Node.js, [LRCLIB](https://lrclib.net) and Discord's local Rich Presence IPC. No Spotify, Discord or LRCLIB affiliation; all trademarks belong to their owners.
 - **Version 1.0.0** — Windows 10/11 64-bit. Found a bug? [Open an issue](https://github.com/ady-exe/lilt/issues) and mention your Windows version, what you were playing and what the dashboard showed.
 
