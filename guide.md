@@ -115,7 +115,7 @@ A few things that are completely normal:
 - **Paused?** The current line stays on your profile without a progress bar.
 - **Ads clear the status.** Free accounts play ads; Lilt hides your Discord activity while an ad is playing and brings it back when the music resumes.
 - **Closing Spotify clears the status.** Lilt shows nothing until you play again in the desktop app.
-- **No cover art?** Artwork is looked up separately and only shown when there's a confident match. Some tracks (especially very new or niche ones) will show the fallback music-note icon instead; everything else still works.
+- **No cover art?** Artwork is looked up separately (Deezer first, then Apple's iTunes Search API) and only shown when the title and artist match confidently. A failed lookup is retried automatically twice; very new or niche tracks can still have no match and show the fallback music-note icon, while everything else still works.
 - **"Lyrics not available"** means LRCLIB, the free lyrics database Lilt uses, has no synced lyrics for that song. Instrumentals and podcasts don't have lyrics either. The next song with lyrics works normally.
 - **Lyrics a little early or late?** You can nudge them under Preferences — see the next step.
 
@@ -159,7 +159,7 @@ The **Preferences** card controls how your status looks and behaves. Change what
 | Spotify pill says **Open Spotify** | Open the Spotify desktop app on this PC and start a song. Lilt only sees playback from the desktop app on the same PC — not your phone, another device or the web player. |
 | Spotify pill says **Problem** | Lilt couldn't read Windows' media session. Hover the pill for the message, then press **Start → Relaunch** or close and reopen Lilt. If it persists, check `%APPDATA%\Lilt\lilt.log` and include the error when reporting it. |
 | Status says **Lyrics not available** | LRCLIB has no synced lyrics for that song. Nothing is broken — the next track with lyrics will show them. |
-| No cover art, only the music-note icon | Lilt found no confident artwork match for that track. The song, lyric and progress still work; there's nothing to fix. |
+| No cover art, only the music-note icon | Lilt couldn't find a confident artwork match in Deezer or iTunes for that track (it already retries a failed lookup automatically). The song, lyric and progress still work; there's nothing to fix. |
 | Lyrics are consistently early or late | Enter a **Lyric delay** in Preferences (positive = later, negative = earlier) and save. |
 | Nothing changes for a few seconds during fast lyrics | During a fast passage Lilt groups the next couple of lines into one status (e.g. `Line one, Line two`), because Discord accepts only five activity updates per 20 seconds. Groups are capped to fit the card's two lines. It returns to single lines as soon as the lyrics slow down, so this isn't a fault. |
 | Status disappears when Spotify is paused, closed or playing an ad | Check **Show while paused** in Preferences for the pause case. Closing Spotify and ads deliberately clear the activity; it returns when your music resumes. |
@@ -211,7 +211,7 @@ Ads clear your activity and the music brings it back. Local files show up like a
 
 **How do I upgrade from an older version of Lilt?**
 
-Just replace `Lilt.exe` with the new version. Your Discord Application ID and preferences are kept. Version 1.2.1 splits long lyric lines across both lines of the Discord card so they stay readable on phone and PC, and caps grouped fast lines to fit the card instead of ending in `…`. Version 1.2.0 added automatic grouping of fast lyric lines — there's nothing to set up. If you're coming from 1.0.0, Lilt 1.2.0 ignores the old Spotify Client ID and automatically deletes the old Spotify sign-in file (`secrets.json`), since Spotify access is no longer used. You can also delete your old Spotify Developer app and remove Lilt's access from your [Spotify account apps](https://www.spotify.com/account/apps/).
+Just replace `Lilt.exe` with the new version. Your Discord Application ID and preferences are kept. Version 1.2.2 improves cover art: Lilt checks Deezer first and falls back to iTunes, handles more title variants (punctuation, accents, non-Latin scripts, censored titles and remix/sped-up tags) and retries a failed artwork lookup. Version 1.2.1 splits long lyric lines across both lines of the Discord card so they stay readable on phone and PC, and caps grouped fast lines to fit the card instead of ending in `…`. Version 1.2.0 added automatic grouping of fast lyric lines — there's nothing to set up. If you're coming from 1.0.0, Lilt 1.2.0 ignores the old Spotify Client ID and automatically deletes the old Spotify sign-in file (`secrets.json`), since Spotify access is no longer used. You can also delete your old Spotify Developer app and remove Lilt's access from your [Spotify account apps](https://www.spotify.com/account/apps/).
 
 **How do I uninstall everything?**
 
@@ -219,7 +219,7 @@ Close Lilt, delete `Lilt.exe`, and delete the folder `%APPDATA%\Lilt`. If you li
 
 **Does Lilt collect data or send it anywhere?**
 
-No. Lilt has no accounts, servers or analytics. It talks only to LRCLIB (song title, artist, album and length to find lyrics), Apple's iTunes Search API (title and artist to look for cover art) and your local Discord app. It never contacts Spotify's servers and has no Spotify login.
+No. Lilt has no accounts, servers or analytics. It talks only to LRCLIB (song title, artist, album and length to find lyrics), Deezer and Apple's iTunes Search API (title and artist to look for cover art) and your local Discord app. It never contacts Spotify's servers and has no Spotify login.
 
 **Is there a Mac or Linux version?**
 
