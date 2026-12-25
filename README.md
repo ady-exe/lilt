@@ -137,7 +137,6 @@ Lilt reads the Spotify desktop app's playback from Windows' media controls sever
 
 **Lilt is freeware, not open source.** You can download and use the app for free, but the source code is kept private; this repository only contains the documentation, licence and ready-to-run releases. Please don't redistribute or modify the app except as allowed in the [LICENSE](LICENSE).
 
-- **Inspired by** the idea of [Statusify](https://github.com/KurepaBoss/Statusify) — Lilt is an independent project with its own design, code and features.
 - **Setup help** — [guide.md](guide.md) explains every step from download to your first lyric.
 - **Built with** TypeScript, Node.js, [LRCLIB](https://lrclib.net) and Discord's local Rich Presence IPC. No Spotify, Discord, Apple or LRCLIB affiliation; all trademarks belong to their owners.
 - **Version 1.2.0** — Windows 10/11 64-bit. Works with a free Spotify account — no Premium, no Spotify Developer app, no Spotify login. Found a bug? [Open an issue](https://github.com/ady-exe/lilt/issues) and mention your Windows version, what you were playing and what the dashboard showed.
