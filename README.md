@@ -6,7 +6,7 @@
   <p>Lilt shows the Spotify song you're playing <em>and the line you're hearing right now</em> on Discord Rich Presence, in sync with the music.</p>
   <p>
     <a href="https://github.com/ady-exe/lilt/releases/latest"><img alt="Download for Windows" src="https://img.shields.io/badge/download-Windows%2010%20%7C%2011-ff5f8f?style=flat-square&labelColor=1c1d22"></a>
-    <img alt="Version" src="https://img.shields.io/badge/version-1.2.0-a78bfa?style=flat-square&labelColor=1c1d22">
+    <img alt="Version" src="https://img.shields.io/badge/version-1.2.1-a78bfa?style=flat-square&labelColor=1c1d22">
     <img alt="Licence" src="https://img.shields.io/badge/licence-freeware%20%C2%B7%20source%20private-ffb56b?style=flat-square&labelColor=1c1d22">
   </p>
 </div>
@@ -32,9 +32,9 @@ New to Lilt? Open **[guide.md](guide.md)** for a step-by-step setup walkthrough 
 
 > An illustration of how the activity appears on Discord. The exact look depends on your Discord version and theme.
 
-- **Title** — `Blinding Lights — The Weeknd`
-- **Status line** — the lyric you're hearing at that moment, e.g. `I've been on my own for long enough`. During fast passages it can show a compact group of lines, e.g. `Line one, Line two`, so the lyric keeps pace without hitting Discord's update limit
-- **Album art** with the album name on hover when a confident artwork match is found, plus an optional **Listen on Spotify** button
+- **Title and lyric** — when the lyric fits on one line, the card reads `Blinding Lights — The Weeknd` on top with the lyric below it. A longer lyric (up to two lines' worth) is split across both lines at a word break — e.g. `I've been on my own` / `for long enough` — so the whole line stays readable on phone and PC; `Blinding Lights — The Weeknd` then moves to the album art's hover text
+- **Fast passages** — during very fast lyrics Lilt can group a couple of lines into one status, e.g. `Line one, Line two`, capped so the group fits the card's two lines, keeping pace without hitting Discord's update limit
+- **Album art** with the album name on hover when a confident artwork match is found (or the song and artist while a long lyric uses both lines), plus an optional **Listen on Spotify** button
 - **Elapsed / remaining progress bar** that stays accurate between updates
 - **Paused?** The current line stays up without a progress bar (you can turn this off)
 
@@ -59,7 +59,7 @@ Lilt runs entirely on your PC. You need **one** free ID — the Discord Applicat
 2. Start a song **in the desktop app on this PC**. Lilt picks it up automatically within a couple of seconds — there is no Spotify button to press, no Client ID to paste and no browser login.
 3. Keep the Spotify desktop app open while you listen. Playback on your phone, another computer, a smart speaker or the Spotify web player isn't visible to Lilt.
 
-There is **no Spotify Developer app, Redirect URI or Spotify login** in version 1.2.0. A free account is all you need; ads simply hide the status until the music resumes.
+There is **no Spotify Developer app, Redirect URI or Spotify login** in version 1.2.1. A free account is all you need; ads simply hide the status until the music resumes.
 
 ### 3. Make sure Discord shows activities
 
@@ -85,10 +85,10 @@ Your settings are stored in `%APPDATA%\Lilt\config.json` and nowhere else.
 - **Links open a Spotify search.** Windows' media session exposes the song title and artist but not Spotify's track ID, so the **Listen on Spotify** button and clickable title/artwork open `open.spotify.com/search/…` for that song instead of a direct track page.
 - **Spotify desktop on this PC only.** Lilt follows the Windows media session of the Spotify desktop app on the same PC as Discord. Phone, web-player and other-device playback won't show up.
 - **Ads, a closed Spotify app and silence clear the status** until music comes back. Lyrics and artwork from the current song are cached, so returning to it is instant.
-- **Discord limits apps to 5 activity updates per 20 seconds.** Lilt plans ahead for this. Slow songs stay line by line; when lines arrive faster than Discord allows, Lilt groups the next few lines into one status (joined with `, ` or a space after sentence punctuation, up to Discord's 128-character limit) and places each change on a free update slot. As soon as the lyrics slow down or there's a break, it goes back to single lines, so the status stays in time instead of lagging behind or being rejected.
+- **Discord limits apps to 5 activity updates per 20 seconds.** Lilt plans ahead for this. Slow songs stay line by line; when lines arrive faster than Discord allows, Lilt groups the next few lines into one status (joined with `, ` or a space after sentence punctuation, capped at about 68 characters so the group fits Discord's two card lines) and places each change on a free update slot. A single longer lyric is split across both card lines at a word break so it isn't cut off with `…`; anything longer than both lines is truncated with `…`. As soon as the lyrics slow down or there's a break, it goes back to single lines, so the status stays in time instead of lagging behind or being rejected.
 - **Seeking and pausing** are picked up within a couple of seconds. A new song holds the previous status briefly (up to 1.5 s) while its lyrics load, so the activity doesn't flash a placeholder unnecessarily.
 - **Podcasts** can appear as the current item, but synced lyrics exist only for music tracks.
-- **Upgrading from an older version?** Replace `Lilt.exe`; your Discord Application ID and preferences are kept. Version 1.2.0 adds automatic line grouping for fast lyrics — nothing to configure. Coming from 1.0.0, the old Spotify Client ID in `config.json` is ignored and the old `secrets.json` sign-in file is deleted automatically; you no longer need the Spotify Developer app or Spotify login.
+- **Upgrading from an older version?** Replace `Lilt.exe`; your Discord Application ID and preferences are kept. Version 1.2.1 splits long lyric lines across both Discord card lines so they stay readable on phone and PC, and caps grouped fast lines to fit the card. Version 1.2.0 added automatic grouping of fast lyrics — nothing to configure. Coming from 1.0.0, the old Spotify Client ID in `config.json` is ignored and the old `secrets.json` sign-in file is deleted automatically; you no longer need the Spotify Developer app or Spotify login.
 
 ## Privacy
 
@@ -131,7 +131,7 @@ Still stuck? `%APPDATA%\Lilt\lilt.log` has a short, plain-text history of what L
                                                        └──▶  Discord (local IPC)  ──▶  your status
 ```
 
-Lilt reads the Spotify desktop app's playback from Windows' media controls several times a second, extrapolates the playback position between readings, finds synced lyrics on LRCLIB (and remembers them for the songs you've played), and works out which line — or compact group of lines during a fast passage — belongs to the current moment. It plans a few seconds ahead so each update lands on a free slot in Discord's five-per-20-seconds budget, then pushes it to Discord. Cover art is looked up separately and shown only when it matches. Learn more about [Discord Rich Presence](https://discord.com/developers/docs/rich-presence/overview).
+Lilt reads the Spotify desktop app's playback from Windows' media controls several times a second, extrapolates the playback position between readings, finds synced lyrics on LRCLIB (and remembers them for the songs you've played), and works out which line — or compact group of lines during a fast passage — belongs to the current moment. It fits long lyric lines across both card lines so phone and PC show the whole line, plans a few seconds ahead so each update lands on a free slot in Discord's five-per-20-seconds budget, then pushes it to Discord. Cover art is looked up separately and shown only when it matches. Learn more about [Discord Rich Presence](https://discord.com/developers/docs/rich-presence/overview).
 
 ## About this repository
 
@@ -139,7 +139,7 @@ Lilt reads the Spotify desktop app's playback from Windows' media controls sever
 
 - **Setup help** — [guide.md](guide.md) explains every step from download to your first lyric.
 - **Built with** TypeScript, Node.js, [LRCLIB](https://lrclib.net) and Discord's local Rich Presence IPC. No Spotify, Discord, Apple or LRCLIB affiliation; all trademarks belong to their owners.
-- **Version 1.2.0** — Windows 10/11 64-bit. Works with a free Spotify account — no Premium, no Spotify Developer app, no Spotify login. Found a bug? [Open an issue](https://github.com/ady-exe/lilt/issues) and mention your Windows version, what you were playing and what the dashboard showed.
+- **Version 1.2.1** — Windows 10/11 64-bit. Works with a free Spotify account — no Premium, no Spotify Developer app, no Spotify login. Found a bug? [Open an issue](https://github.com/ady-exe/lilt/issues) and mention your Windows version, what you were playing and what the dashboard showed.
 
 ---
 
