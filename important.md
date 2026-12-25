@@ -11,4 +11,4 @@ Yes, I can programme/code in many languages fluently, I just wanted this kind of
 
 All genuine code is human-written by myself, as this kind of tool is fairly simple. I just don't have experience in GFX, and couldn't be bothered to write out the guide/readme.
 The model I used is Deepseek 4.1 via Opencode
-This is also written in "important.md" 
+This is also written in "READNE.md"
