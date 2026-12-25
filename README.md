@@ -145,11 +145,11 @@ Lilt reads the Spotify desktop app's playback from Windows' media controls sever
 
 ## Important
 
-**This tool is partially AI. 
+This tool is partially AI. 
 
-**Yes, I can programme/code in many languages fluently, I just wanted this kind of tool quickly, and didn't have time to commit to it fully.
+Yes, I can programme/code in many languages fluently, I just wanted this kind of tool quickly, and didn't have time to commit to it fully.
 
-**The parts that are written by AI are the following:
+**The parts that are written by AI are the following:**
 - guide.md
 - readme.md (excluding this portion)
 - any images that you find on the tool (such as the icon, the images in the readme, etc)
