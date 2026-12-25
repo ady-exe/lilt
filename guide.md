@@ -109,6 +109,7 @@ If the test appears, Lilt and Discord are talking to each other. If it doesn't, 
 A few things that are completely normal:
 
 - **The first seconds show `♪ ♪`.** That's the instrumental text, used during intros and breaks before the first lyric line.
+- **Fast lyrics can show a short group of lines.** Discord accepts only five status updates every 20 seconds, so during a fast passage Lilt combines the next couple of lines into one status (for example `Line one, Line two`) instead of falling behind. Slow parts still show one line at a time.
 - **A new song briefly keeps the previous status.** Lilt holds it for up to 1.5 seconds while the new lyrics load, then switches. You shouldn't see a flash of "Finding lyrics…".
 - **Paused?** The current line stays on your profile without a progress bar.
 - **Ads clear the status.** Free accounts play ads; Lilt hides your Discord activity while an ad is playing and brings it back when the music resumes.
@@ -159,7 +160,7 @@ The **Preferences** card controls how your status looks and behaves. Change what
 | Status says **Lyrics not available** | LRCLIB has no synced lyrics for that song. Nothing is broken — the next track with lyrics will show them. |
 | No cover art, only the music-note icon | Lilt found no confident artwork match for that track. The song, lyric and progress still work; there's nothing to fix. |
 | Lyrics are consistently early or late | Enter a **Lyric delay** in Preferences (positive = later, negative = earlier) and save. |
-| Nothing changes for a few seconds during fast lyrics | Discord allows only five activity updates every 20 seconds. Lilt waits for the next free slot and then sends whatever line is current, so you may briefly see an older line rather than a laggy backlog. |
+| Nothing changes for a few seconds during fast lyrics | During a fast passage Lilt groups the next couple of lines into one status (e.g. `Line one, Line two`), because Discord accepts only five activity updates per 20 seconds. It returns to single lines as soon as the lyrics slow down, so this isn't a fault. |
 | Status disappears when Spotify is paused, closed or playing an ad | Check **Show while paused** in Preferences for the pause case. Closing Spotify and ads deliberately clear the activity; it returns when your music resumes. |
 | Port 43820 is already in use | Start Lilt on another port (see [Everyday use](#everyday-use)). No Spotify settings change is needed. |
 | Windows warns about the app when downloading or starting it | Lilt is new and not code-signed, so this can happen. Check the SHA-256 hash if you like, then choose **More info → Run anyway**. |
@@ -203,9 +204,9 @@ Windows' media session gives Lilt the song and artist but no Spotify track ID. T
 
 Ads clear your activity and the music brings it back. Local files show up like any other song in the desktop app, so their lyric and artwork are looked up by title and artist like everything else.
 
-**How do I upgrade from Lilt 1.0.0?**
+**How do I upgrade from an older version of Lilt?**
 
-Just replace `Lilt.exe` with the new version. Your Discord Application ID and preferences are kept. Lilt 1.1.0 ignores the old Spotify Client ID and automatically deletes the old Spotify sign-in file (`secrets.json`), since Spotify access is no longer used. You can also delete your old Spotify Developer app and remove Lilt's access from your [Spotify account apps](https://www.spotify.com/account/apps/).
+Just replace `Lilt.exe` with the new version. Your Discord Application ID and preferences are kept. Version 1.2.0 adds automatic grouping of fast lyric lines — there's nothing to set up. If you're coming from 1.0.0, Lilt 1.2.0 ignores the old Spotify Client ID and automatically deletes the old Spotify sign-in file (`secrets.json`), since Spotify access is no longer used. You can also delete your old Spotify Developer app and remove Lilt's access from your [Spotify account apps](https://www.spotify.com/account/apps/).
 
 **How do I uninstall everything?**
 
