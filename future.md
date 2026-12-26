@@ -1,12 +1,12 @@
-What's coming soon?
+# What's coming next?
 
----
+Lilt 1.3.0 is out now, with song scrubbing on the dashboard, a choice of Discord status text (Song, Lyric or App name) and a refreshed dashboard.
 
-Well...
-- MacOS support
-- Linux Support
-- Android APK support
-- iPhone idle tool support
-- Better RPC styling
+Still on the wishlist:
 
-And a LOT more, if you have any suggestions PLEASE reach out, i'm in love with this project and have already recieved a bunch of feedback!
+- macOS support
+- Linux support
+- More Discord RPC styling options
+- Anything else you'd like to see
+
+If you have any suggestions, please reach out or open an issue — I'm in love with this project and have already received a bunch of feedback!
