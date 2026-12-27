@@ -6,7 +6,7 @@
   <p>Lilt shows the Spotify song you're playing, and the line you're hearing right now, on Discord Rich Presence — in sync with the music.</p>
   <p>
     <a href="https://github.com/ady-exe/lilt/releases/latest"><img alt="Download for Windows 10 and 11" src="https://img.shields.io/badge/download-Windows%2010%20%7C%2011-ff5f8f?style=flat-square&labelColor=1c1d22"></a>
-    <img alt="Version 1.3.0" src="https://img.shields.io/badge/version-1.3.0-a78bfa?style=flat-square&labelColor=1c1d22">
+    <img alt="Version 1.4.0" src="https://img.shields.io/badge/version-1.4.0-a78bfa?style=flat-square&labelColor=1c1d22">
     <img alt="Freeware, source private" src="https://img.shields.io/badge/freeware%20%C2%B7%20source%20private-ffb56b?style=flat-square&labelColor=1c1d22">
   </p>
 </div>
@@ -31,8 +31,8 @@ New here? **[guide.md](guide.md)** walks through every click with screenshots, a
 
 > An illustration — the exact look depends on your Discord version and theme.
 
-- **The current lyric, in sync** — the song and artist plus the line you're hearing. A lyric that fits one Discord card line sits below the song; a longer lyric uses both lines, split at a word break, so the whole line stays readable. During very fast passages Lilt can group a few lines into one update so it never falls behind Discord's limit.
-- **Album art** when a confident match is found, with the album name on hover, plus an optional **Listen on Spotify** button and clickable song/artwork.
+- **The current lyric, in sync** — the song and artist plus the line you're hearing, each on its own fixed card line so they never swap places. A lyric longer than about 34 characters is shortened with `…` instead of moving the song. During very fast passages Lilt can group a few short lines into one update (still within that single card line) so it keeps up with Discord's limit.
+- **Album art** when a confident match is found, with the album name on hover, plus an optional **Listen on Spotify** button and clickable song, lyric and artwork that open the song's actual Spotify page (or a search for it when the page can't be resolved).
 - **A live progress bar you can scrub** — drag the progress bar on the dashboard (or focus it and use the arrow keys) to jump to another point in the song in Spotify.
 - **Sensible pauses and ads** — the current line stays up when paused (you can turn this off), and ads or a closed Spotify app clear the status until the music returns.
 
@@ -52,10 +52,10 @@ Everything is saved in `%APPDATA%\Lilt\config.json` and applies as soon as you p
 
 | Setting | What it does |
 | --- | --- |
-| **Discord status text** | Which line Discord shows after *"Listening to…"* in member lists: **Song** (default), **Lyric** or **App name**. |
+| **Discord status text** | What leads your card and shows after *"Listening to…"* in member lists: **Lyric** (default), **Song** or **App name**. |
 | **Show while paused** | Keeps the current line on Discord while paused, without a progress bar. |
-| **"Listen on Spotify" button** | Adds a button under the Discord activity that opens a Spotify search for the song. |
-| **Clickable song and artwork** | Lets the title and cover on Discord open the same search. |
+| **"Listen on Spotify" button** | Adds a button under the Discord activity that opens the song's Spotify page (or a search for the song when the page can't be found). |
+| **Clickable song and lyrics** | Lets both card lines and the cover on Discord open the same Spotify page or search fallback. |
 | **Instrumental text** | Shown during intros, breaks and instrumental tracks (default `♪ ♪`). |
 | **Lyric delay (ms)** | Nudges lyrics later (positive) or earlier (negative), from −5000 to +5000 ms. |
 
@@ -63,13 +63,14 @@ Everything is saved in `%APPDATA%\Lilt\config.json` and applies as soon as you p
 
 - **Lyrics come from [LRCLIB](https://lrclib.net)**, a free community database of synced lyrics. Lilt matches on title, artist and track length. If LRCLIB has no synced lyrics, the card says *"Lyrics not available"*.
 - **Cover art is best-effort.** Lilt checks Deezer's public search first and falls back to Apple's iTunes Search API, and only uses a cover when the title and artist both match confidently. A failed lookup is retried; a clean miss just leaves the music-note icon while everything else keeps working.
-- **Links open a Spotify search.** Windows' media session gives Lilt the song title and artist but not Spotify's track ID, so links open `open.spotify.com/search/…` for that song.
-- **Discord allows five activity updates per 20 seconds.** Slow lyrics stay line by line. When lines arrive faster than that, Lilt groups the next few lines into one status (for example `Line one, Line two`), capped to fit the card's two lines, and returns to single lines as soon as the lyrics slow down.
+- **Links open the song's Spotify page.** Lilt matches the track on Deezer and looks up its Spotify track ID through BiniLink, so the button and links open `open.spotify.com/track/…` when it can. Windows' media session gives Lilt only the title and artist, so for a new, niche or offline lookup the links fall back to a Spotify search (`open.spotify.com/search/…`).
+- **Discord allows five activity updates per 20 seconds, spaced at least four seconds apart.** Slow lyrics stay line by line. When lines arrive faster than that, Lilt groups short upcoming lines into one status that fits the single card line, for example `Line one, Line two` (about 34 characters at most), and returns to single lines as soon as the lyrics slow down. If lines arrive too fast to fit, Lilt shows the line playing at each free update instead of falling behind.
 - **Seeking uses Spotify's own controls.** The dashboard's progress bar asks Spotify to move to that point. If Spotify says the current track can't be repositioned, Lilt leaves playback alone and shows a message.
 - **Upgrading is a drop-in.** Replace `Lilt.exe`; your Discord Application ID and preferences stay. Coming from 1.0.0, the old Spotify Client ID is ignored and the old `secrets.json` sign-in file is deleted automatically.
 
 ## Version history
 
+- **1.4.0** — Live Discord status preview and a lyric-first card by default, with Song/Lyric/App name choosing what leads; the lyric and song keep fixed card lines so they never swap places; links on both card lines; the Listen on Spotify button and links open the song's actual Spotify page when it can be resolved; updates spaced at least four seconds apart; artwork-only updates no longer delay lyrics.
 - **1.3.0** — Drag the progress bar to scrub within the current song; choose Song, Lyric or App name for your Discord member-list status text; refreshed dashboard styling.
 - **1.2.2** — Cover art now checks Deezer first with iTunes as fallback, matches more title variants and retries failed lookups.
 - **1.2.1** — Long lyrics split across both Discord card lines; grouped fast lyrics are capped to fit the card.
@@ -88,6 +89,7 @@ Lilt is local-first: no Lilt account, no Lilt server, no analytics.
 | Spotify playback | Stays on your PC, read from the Spotify desktop app's Windows media session. Lilt never contacts Spotify's servers. |
 | Lyrics lookup | LRCLIB (`lrclib.net`) — song title, artist, album and length. |
 | Cover art lookup | Deezer (`api.deezer.com`) first, then Apple's iTunes Search API (`itunes.apple.com`) — song title and artist. The chosen image is loaded from their image servers by Discord and the dashboard. |
+| Spotify page lookup | Deezer (`api.deezer.com`) — song title and artist to match the song and get its ISRC or Deezer ID — then BiniLink (`link.binimum.org`) with that identifier to look up the Spotify track ID. No account is involved. |
 | Discord status | Your local Discord desktop app, over its own IPC pipe. |
 
 The dashboard listens on `127.0.0.1` only and rejects requests from other websites. `%APPDATA%\Lilt` holds just `config.json` and `lilt.log`.
@@ -111,7 +113,7 @@ The dashboard listens on `127.0.0.1` only and rejects requests from other websit
 
 ## How it works
 
-Lilt reads the Spotify desktop app's playback from Windows' media controls several times a second and fills in the position between readings. It finds synced lyrics on LRCLIB (and remembers them and cover art for songs you play), works out which line — or compact group of lines during a fast passage — belongs to the current moment, and plans a few seconds ahead so updates land on free slots in Discord's budget. Scrubbing asks Spotify, through the same Windows media session, to jump to the chosen position. Cover art is looked up separately on Deezer first and Apple's iTunes Search API as fallback.
+Lilt reads the Spotify desktop app's playback from Windows' media controls several times a second and fills in the position between readings. It finds synced lyrics on LRCLIB (and remembers them, cover art and the song's Spotify page for songs you play), works out which line — or compact group of short lines during a fast passage — belongs to the current moment, and keeps the lyric and song on their own fixed card lines. Updates are planned a few seconds ahead so they land on free slots in Discord's budget (five per 20 seconds, at least four seconds apart). Scrubbing asks Spotify, through the same Windows media session, to jump to the chosen position. Cover art is looked up separately on Deezer first and Apple's iTunes Search API as fallback, and the song's Spotify page is resolved through Deezer and BiniLink with a search-link fallback.
 
 Learn more about [Discord Rich Presence](https://discord.com/developers/docs/rich-presence/overview).
 
@@ -120,7 +122,7 @@ Learn more about [Discord Rich Presence](https://discord.com/developers/docs/ric
 **Lilt is freeware, not open source.** You can download and use the app for free, but the source code is kept private; this repository holds the documentation, licence, screenshots and releases. Please don't redistribute or modify the app except as allowed in the [LICENSE](LICENSE).
 
 - **Setup help** — [guide.md](guide.md) covers every step from download to your first lyric.
-- **Built with** TypeScript, Node.js, [LRCLIB](https://lrclib.net) and Discord's local Rich Presence IPC. Lilt is not affiliated with Spotify, Discord, Apple or Deezer; all trademarks belong to their owners.
+- **Built with** TypeScript, Node.js, [LRCLIB](https://lrclib.net), BiniLink and Discord's local Rich Presence IPC. Lilt is not affiliated with Spotify, Discord, Apple, Deezer or BiniLink; all trademarks belong to their owners.
 - **Found a problem?** [Open an issue](https://github.com/ady-exe/lilt/issues) and mention your Windows version, what you were playing and what the dashboard showed.
 
 ---

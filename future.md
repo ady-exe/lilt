@@ -1,6 +1,6 @@
 # What's coming next?
 
-Lilt 1.3.0 is out now, with song scrubbing on the dashboard, a choice of Discord status text (Song, Lyric or App name) and a refreshed dashboard.
+Lilt 1.4.0 is out now, with a live Discord status preview, a lyric-first card that keeps the song and lyric on fixed lines, a Listen on Spotify button that opens the song's actual Spotify page, and calmer Discord updates.
 
 Still on the wishlist:
 
