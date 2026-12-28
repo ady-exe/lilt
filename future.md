@@ -1,6 +1,6 @@
 # What's coming next?
 
-Lilt 1.4.0 is out now, with a live Discord status preview, a lyric-first card that keeps the song and lyric on fixed lines, a Listen on Spotify button that opens the song's actual Spotify page, and calmer Discord updates.
+Lilt 1.4.1 is out now, with full-length lyrics up to Discord's 128-character field limit, no album hover text, safer busy-port handling, and everything from 1.4.0: a live Discord status preview, a lyric-first card that keeps the song and lyric on fixed lines, a Listen on Spotify button that opens the song's actual Spotify page, and calmer Discord updates.
 
 Still on the wishlist:
 

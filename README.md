@@ -6,7 +6,7 @@
   <p>Lilt shows the Spotify song you're playing, and the line you're hearing right now, on Discord Rich Presence — in sync with the music.</p>
   <p>
     <a href="https://github.com/ady-exe/lilt/releases/latest"><img alt="Download for Windows 10 and 11" src="https://img.shields.io/badge/download-Windows%2010%20%7C%2011-ff5f8f?style=flat-square&labelColor=1c1d22"></a>
-    <img alt="Version 1.4.0" src="https://img.shields.io/badge/version-1.4.0-a78bfa?style=flat-square&labelColor=1c1d22">
+    <img alt="Version 1.4.1" src="https://img.shields.io/badge/version-1.4.1-a78bfa?style=flat-square&labelColor=1c1d22">
     <img alt="Freeware, source private" src="https://img.shields.io/badge/freeware%20%C2%B7%20source%20private-ffb56b?style=flat-square&labelColor=1c1d22">
   </p>
 </div>
@@ -31,7 +31,7 @@ New here? **[guide.md](guide.md)** walks through every click with screenshots, a
 
 > An illustration — the exact look depends on your Discord version and theme.
 
-- **The current lyric, in sync** — the song and artist plus the line you're hearing, each on its own fixed card line so they never swap places. A long lyric stays on its own line instead of moving the song, and Discord shows as much of each line as fits in its activity card. During very fast passages Lilt can group a few short lines into one update so it keeps up with Discord's update limit.
+- **The current lyric, in sync** — the song and artist plus the line you're hearing, each on its own fixed card line so they never swap places. Lilt sends the lyric whole up to Discord's 128-character field limit and lets Discord show as much as fits in its activity card. During very fast passages Lilt can group a few short lines into one update within the same limit so it keeps up with Discord's update limit.
 - **Album art** when a confident match is found, plus an optional **Listen on Spotify** button and clickable song, lyric and artwork that open the song's actual Spotify page (or a search for it when the page can't be resolved).
 - **A live progress bar you can scrub** — drag the progress bar on the dashboard (or focus it and use the arrow keys) to jump to another point in the song in Spotify.
 - **Sensible pauses and ads** — the current line stays up when paused (you can turn this off), and ads or a closed Spotify app clear the status until the music returns.
@@ -64,12 +64,13 @@ Everything is saved in `%APPDATA%\Lilt\config.json` and applies as soon as you p
 - **Lyrics come from [LRCLIB](https://lrclib.net)**, a free community database of synced lyrics. Lilt matches on title, artist and track length. If LRCLIB has no synced lyrics, the card says *"Lyrics not available"*.
 - **Cover art is best-effort.** Lilt checks Deezer's public search first and falls back to Apple's iTunes Search API, and only uses a cover when the title and artist both match confidently. A failed lookup is retried; a clean miss just leaves the music-note icon while everything else keeps working.
 - **Links open the song's Spotify page.** Lilt matches the track on Deezer and looks up its Spotify track ID through BiniLink, so the button and links open `open.spotify.com/track/…` when it can. Windows' media session gives Lilt only the title and artist, so for a new, niche or offline lookup the links fall back to a Spotify search (`open.spotify.com/search/…`).
-- **Discord allows five activity updates per 20 seconds, spaced at least four seconds apart.** Slow lyrics stay line by line. When lines arrive faster than that, Lilt groups short upcoming lines into one status, for example `Line one, Line two`, and returns to single lines as soon as the lyrics slow down. If lines arrive too fast to fit, Lilt shows the line playing at each free update instead of falling behind.
+- **Discord allows five activity updates per 20 seconds, spaced at least four seconds apart.** Slow lyrics stay line by line. When lines arrive faster than that, Lilt groups short upcoming lines into one status that fits Discord's 128-character field limit, for example `Line one, Line two`, and returns to single lines as soon as the lyrics slow down. If lines arrive too fast to fit, Lilt shows the line playing at each free update instead of falling behind.
 - **Seeking uses Spotify's own controls.** The dashboard's progress bar asks Spotify to move to that point. If Spotify says the current track can't be repositioned, Lilt leaves playback alone and shows a message.
 - **Upgrading is a drop-in.** Replace `Lilt.exe`; your Discord Application ID and preferences stay. Coming from 1.0.0, the old Spotify Client ID is ignored and the old `secrets.json` sign-in file is deleted automatically.
 
 ## Version history
 
+- **1.4.1** — Lyrics are sent whole up to Discord's 128-character field limit instead of being shortened at 34 characters, the album hover text is removed from cover art, and a busy dashboard port is handled safely: launching again opens the running dashboard only when Lilt is confirmed, otherwise Lilt reports the port conflict and suggests `LILT_PORT`.
 - **1.4.0** — Live Discord status preview and a lyric-first card by default, with Song/Lyric/App name choosing what leads; the lyric and song keep fixed card lines so they never swap places; links on both card lines; the Listen on Spotify button and links open the song's actual Spotify page when it can be resolved; updates spaced at least four seconds apart; artwork-only updates no longer delay lyrics.
 - **1.3.0** — Drag the progress bar to scrub within the current song; choose Song, Lyric or App name for your Discord member-list status text; refreshed dashboard styling.
 - **1.2.2** — Cover art now checks Deezer first with iTunes as fallback, matches more title variants and retries failed lookups.
@@ -107,7 +108,7 @@ The dashboard listens on `127.0.0.1` only and rejects requests from other websit
 | No cover art, only the music-note icon | Lilt found no confident match for that track; song, lyric and progress still work. |
 | **Lyrics not available** | LRCLIB has no synced lyrics for that track. Instrumentals and podcasts don't have lyrics either. |
 | Lyrics are consistently early or late | Adjust **Lyric delay** in Preferences. |
-| Port 43820 is already in use | If Lilt is already running, launching it again opens the existing dashboard. If another program uses the port, start on another port, for example `$env:LILT_PORT=43920; .\Lilt.exe` in PowerShell, then open `http://127.0.0.1:43920`. |
+| Port 43820 is already in use | If Lilt is already running, launching it again opens the existing dashboard. If another program uses the port, Lilt reports this and exits; start on another port, for example `$env:LILT_PORT=43920; .\Lilt.exe` in PowerShell, then open `http://127.0.0.1:43920`. |
 | Want a clean slate | Close Lilt, delete `%APPDATA%\Lilt`, and paste your Discord Application ID again. |
 
 `%APPDATA%\Lilt\lilt.log` is a local plain-text log of what Lilt did, including the songs it saw while playing; it is never uploaded, and you can delete it (and `lilt.log.old`) while Lilt is stopped.

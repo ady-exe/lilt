@@ -113,9 +113,9 @@ You can also **drag the progress bar** on the Now playing card (or focus it and 
 A few things that are completely normal:
 
 - **The first seconds show `♪ ♪`.** That's the instrumental text used during intros and breaks.
-- **The card leads with your lyric by default.** With the default **Lyric** status text, the current lyric sits on top, with `Song — Artist` below; Discord shows as much of each line as fits in its activity card. The lyric and the song keep those same lines for the whole song, so they never swap places. Choose **Song** in Preferences to keep `Song — Artist` on top with the lyric below; **App name** keeps the same lyric-first card and only changes what member lists show.
+- **The card leads with your lyric by default.** With the default **Lyric** status text, the current lyric sits on top, sent whole up to Discord's 128-character field limit (Discord itself decides how much fits on screen), with `Song — Artist` below. The lyric and the song keep those same lines for the whole song, so they never swap places. Choose **Song** in Preferences to keep `Song — Artist` on top with the lyric below; **App name** keeps the same lyric-first card and only changes what member lists show.
 - **Discord status text affects member lists only.** Your profile popout and the full activity card always show both text lines. Discord applies your **Discord status text** choice after *"Listening to…"* in **server and DM member lists** — the preview in Preferences shows what it will say.
-- **Fast lyrics can show a short group of lines.** Discord accepts only five status updates every 20 seconds, and Lilt spaces them at least four seconds apart. During a fast passage Lilt combines the next couple of lines into one status (for example `Line one, Line two`) when they fit the status text and are close together. Slow parts stay one line at a time; if lines arrive too fast to fit, Lilt shows the line playing at each free update.
+- **Fast lyrics can show a short group of lines.** Discord accepts only five status updates every 20 seconds, and Lilt spaces them at least four seconds apart. During a fast passage Lilt combines the next couple of lines into one status (for example `Line one, Line two`) when they fit Discord's 128-character field and are close together. Slow parts stay one line at a time; if lines arrive too fast to fit, Lilt shows the line playing at each free update.
 - **Cover art can arrive with a later update.** If a cover lookup finishes while Discord's update window is busy, Lilt waits and lets the artwork travel with the next lyric or settings update instead of spending a slot on its own — lyrics never wait for it.
 - **Links open the song's Spotify page.** Lilt matches the song on Deezer and looks up its Spotify track ID through BiniLink, so the **Listen on Spotify** button and clickable card lines open the actual track page (for example `open.spotify.com/track/…`). If the page can't be found, for example on a very new or niche track or while offline, they open a Spotify search for *"Artist Title"* instead.
 - **A new song briefly keeps the previous status** for up to 1.5 seconds while its lyrics load, so you don't see a placeholder flash.
@@ -138,7 +138,7 @@ As you pick a **Discord status text** option, the preview beneath it shows how y
 | **Show while paused** | Keeps the current line on Discord while paused, without a progress bar. Turn it off to clear the status when you pause. |
 | **"Listen on Spotify" button** | Adds the button under the activity on Discord. It opens the song's actual Spotify track page, or a Spotify search for the song if the page couldn't be found. |
 | **Clickable song and lyrics** | Makes both card text lines and the cover art open the song's Spotify track page (or the search fallback) on Discord. |
-| **Instrumental text** | What to show when there's no lyric line: intros, breaks and instrumentals. Default is `♪ ♪`; any short text or emoji works. |
+| **Instrumental text** | What to show when there's no lyric line: intros, breaks and instrumentals. Default is `♪ ♪`; any short text or emoji works (up to Discord's 128-character field limit). |
 | **Lyric delay (ms)** | Nudges lyrics in time. A **positive** number shows them **later**, a **negative** number **earlier** (−5000 to +5000 ms). If a line appears half a second too soon, enter `500`. |
 
 > **Why a search fallback?** Windows' media session tells Lilt the song and artist, but not Spotify's track ID. Lilt matches the song on Deezer and asks BiniLink for the Spotify track ID behind its ISRC (or Deezer ID). For songs it can't resolve, the button and links fall back to opening Spotify with a search for *"Artist Title"*.
@@ -148,7 +148,7 @@ As you pick a **Discord status text** option, the preview beneath it shows how y
 - **Starting Lilt:** double-click `Lilt.exe`. The dashboard opens automatically; keep the console open (minimised is fine) and keep both the Discord and Spotify desktop apps running. **Ctrl+C** in the console or closing the window stops Lilt and removes your Discord activity.
 - **Start with Windows (optional):** press `Win+R`, type `shell:startup` and press Enter. In the folder that opens, right-click → **New → Shortcut**, browse to `Lilt.exe`, and finish the wizard. Lilt starts when you sign in and opens the dashboard (add `--no-open` to the shortcut's *Target* if you'd rather it didn't).
 - **Start without opening the browser:** run `Lilt.exe --no-open` and open the dashboard address yourself.
-- **Another port:** if port 43820 is taken by another program, start Lilt on a different port. If Lilt itself is already running, launching it again just opens the existing dashboard. In PowerShell:
+- **Another port:** if port 43820 is taken by another program, start Lilt on a different port. Lilt checks who owns the port first: if Lilt itself is already running it just opens the dashboard, but if another program is using the port it reports this in the console and closes. In PowerShell:
 
   ```powershell
   $env:LILT_PORT = "43920"; .\Lilt.exe
@@ -175,7 +175,7 @@ As you pick a **Discord status text** option, the preview beneath it shows how y
 | Lyrics are consistently early or late | Set a **Lyric delay** in Preferences (positive = later, negative = earlier) and save. |
 | Seeking shows a message and doesn't move | Spotify refused or the current item doesn't allow moving its position. Playback is left where it was; try again on a regular track. |
 | Status disappears when Spotify is paused, closed or playing an ad | Check **Show while paused** for pauses. Closing Spotify and ads deliberately clear the activity until music resumes. |
-| Port 43820 is already in use | If an existing Lilt is running, launch it again to open its dashboard. If another program owns the port, start Lilt on another port (see [Everyday use](#everyday-use)). |
+| Port 43820 is already in use | If an existing Lilt is running, Lilt just opens its dashboard. If another program owns the port, Lilt reports the problem in the console and closes; start it on another port (see [Everyday use](#everyday-use)). |
 | Windows warns about the app when downloading or starting it | Lilt isn't code-signed, so SmartScreen may warn. Check the SHA-256 hash if you like, then choose **More info → Run anyway**. |
 | Still stuck | Open `%APPDATA%\Lilt\lilt.log` — it's plain text and usually says what went wrong. Include the relevant lines when [opening an issue](https://github.com/ady-exe/lilt/issues). |
 
@@ -211,7 +211,7 @@ Lyrics come from LRCLIB, a community database. If a song has no synced lyrics, L
 
 **Why is a long lyric cut off on Discord?**
 
-Discord shows two text lines in an activity card and clips each one to fit the available space. Lilt keeps the lyric and `Song — Artist` on their own fixed lines for the whole song, so the two never swap places mid-song. With the default **Lyric** status text the lyric sits on top with `Song — Artist` below; **Song** puts `Song — Artist` on top and the lyric below. Short lines from a fast passage can be grouped together within the same line, and a lyric too long for Discord's text field is shortened with `…` rather than split across the song's line.
+Discord activity cards show two text lines, each accepting up to 128 characters. How much fits on screen depends on your Discord version, theme and window size, and Discord clips anything wider with `…`. Lilt sends the lyric whole up to that 128-character limit rather than shortening it itself, and keeps the lyric and `Song — Artist` on their own fixed lines for the whole song so they never swap places mid-song. With the default **Lyric** status text the lyric sits on top with `Song — Artist` below; **Song** puts `Song — Artist` on top and the lyric below. Fast lines from a passage can be grouped within the same limit, but a lyric longer than 128 characters is shortened with `…` rather than split across the song's line.
 
 **What happens with ads and local files?**
 
@@ -219,7 +219,7 @@ Ads clear your activity and the music brings it back. Local files appear like an
 
 **How do I upgrade from an older version?**
 
-Replace `Lilt.exe`. Your Discord Application ID and preferences are kept. Version 1.4.0 adds a live Discord status preview, makes **Lyric** the default status text with Song, Lyric and App name choosing the featured content, adds clickable links on both card lines, keeps the lyric and song on fixed card lines so they never swap places, spaces Discord updates at least four seconds apart, opens the song's actual Spotify page from the button and links when it can be resolved, and stops artwork-only updates from delaying lyrics; existing Song/Lyric/App choices carry over, and older `details`/`state`/`name` configs are migrated automatically. It keeps the free-Spotify, no-login setup from 1.1.0, automatic fast-lyric grouping from 1.2.0, improved cover-art lookup from 1.2.2 and dashboard seeking from 1.3.0. Coming from 1.0.0, Lilt ignores the old Spotify Client ID and automatically deletes the old Spotify sign-in file (`secrets.json`).
+Replace `Lilt.exe`. Your Discord Application ID and preferences are kept. Version 1.4.1 sends full lyrics up to Discord's 128-character field limit instead of shortening them early, removes the album hover text from cover art, and checks a busy port before reusing the dashboard: a second Lilt just opens its dashboard, while another program using the port is reported in the console with `LILT_PORT` guidance. It keeps everything from 1.4.0: a live Discord status preview, **Lyric** as the default status text with Song, Lyric and App name choosing the featured content, clickable links on both card lines, fixed card lines that never swap, updates spaced at least four seconds apart, actual Spotify track pages from the button and links, and artwork-only updates that never delay lyrics; existing Song/Lyric/App choices carry over, and older `details`/`state`/`name` configs are migrated automatically. It keeps the free-Spotify, no-login setup from 1.1.0, automatic fast-lyric grouping from 1.2.0, improved cover-art lookup from 1.2.2 and dashboard seeking from 1.3.0. Coming from 1.0.0, Lilt ignores the old Spotify Client ID and automatically deletes the old Spotify sign-in file (`secrets.json`).
 
 **How do I uninstall everything?**
 
