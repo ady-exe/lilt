@@ -6,7 +6,7 @@
   <p>Lilt shows the Spotify song you're playing, and the line you're hearing right now, on Discord Rich Presence — in sync with the music.</p>
   <p>
     <a href="https://github.com/ady-exe/lilt/releases/latest"><img alt="Download for Windows 10 and 11" src="https://img.shields.io/badge/download-Windows%2010%20%7C%2011-ff5f8f?style=flat-square&labelColor=1c1d22"></a>
-    <img alt="Version 1.4.4" src="https://img.shields.io/badge/version-1.4.4-a78bfa?style=flat-square&labelColor=1c1d22">
+    <img alt="Version 1.5.0" src="https://img.shields.io/badge/version-1.5.0-a78bfa?style=flat-square&labelColor=1c1d22">
     <img alt="Freeware, source private" src="https://img.shields.io/badge/freeware%20%C2%B7%20source%20private-ffb56b?style=flat-square&labelColor=1c1d22">
   </p>
 </div>
@@ -21,7 +21,7 @@
 - **Spotify desktop app on this same PC only.** Lilt reads the playback of the Spotify desktop app running alongside Discord on this Windows PC. Playback on another device or in the Spotify web player will not appear.
 - **Any Spotify account, free or Premium.** No Premium subscription, no Spotify Developer app, no Client ID and no Spotify login.
 - **Unsigned freeware.** Lilt is closed-source freeware (the source is kept private). There is no paid code-signing certificate, so Windows SmartScreen may say *"Windows protected your PC"* — choose **More info → Run anyway**. You can check the download first: in PowerShell run `Get-FileHash .\Lilt.exe -Algorithm SHA256` and compare it with `SHA256SUMS.txt`.
-- **A small console app with a browser dashboard.** Double-click `Lilt.exe`; a console window opens and your browser shows the dashboard at `http://127.0.0.1:43820`. Keep the console open while you listen — closing it stops Lilt. There is no tray icon or automatic updater yet; to upgrade, replace `Lilt.exe` and your settings are kept.
+- **A small console app with a browser dashboard.** Double-click `Lilt.exe`; a console window opens and your browser shows the dashboard at `http://127.0.0.1:43820`. Keep the console open while you listen — closing it stops Lilt. There is no tray icon or automatic updater yet; to upgrade, replace `Lilt.exe` and your settings and listening statistics are kept.
 
 New here? **[guide.md](guide.md)** walks through every click with screenshots, a checklist and fixes for common snags.
 
@@ -35,6 +35,7 @@ New here? **[guide.md](guide.md)** walks through every click with screenshots, a
 - **Album art** when a confident match is found, an always-present **View in GitHub** button that opens the public Lilt page, an optional **Listen on Spotify** button, and clickable song, lyric and artwork that open the song's actual Spotify page (or a search for it when the page can't be resolved).
 - **A live progress bar you can scrub** — drag the progress bar on the dashboard (or focus it and use the arrow keys) to jump to another point in the song in Spotify.
 - **Sensible pauses and ads** — the current line stays up when paused (you can turn this off), and ads or a closed Spotify app clear the status until the music returns.
+- **Optional local statistics and live diagnostics** — the dashboard can count your listening time, plays, top artists and songs, a seven-day chart and recent history in a local database that survives updates. A **Diagnostics** card shows whether Spotify, lyrics, Discord and your last status update are working, with recent log lines and controls to clear statistics, clear logs or reset everything. No account, no cloud, nothing uploaded.
 
 ## Set up
 
@@ -48,7 +49,7 @@ More detail, including the dashboard tour, is in **[guide.md](guide.md)**.
 
 ## Preferences
 
-Everything is saved in `%APPDATA%\Lilt\config.json` and applies as soon as you press **Save preferences**.
+Everything is saved in `%APPDATA%\Lilt\config.json` and applies as soon as you press **Save preferences** — except **Record listening statistics**, a switch in the Listening statistics card that applies immediately.
 
 | Setting | What it does |
 | --- | --- |
@@ -59,6 +60,7 @@ Everything is saved in `%APPDATA%\Lilt\config.json` and applies as soon as you p
 | **Clickable song and lyrics** | Lets both card lines and the cover on Discord open the same Spotify page or search fallback. |
 | **Instrumental text** | Shown during intros, breaks and instrumental tracks (default `♪ ♪`). |
 | **Lyric delay (ms)** | Nudges lyrics later (positive) or earlier (negative), from −5000 to +5000 ms. |
+| **Record listening statistics** | Optional, on by default, in the **Listening statistics** card. Counts plays, listening time, top artists and songs, the last seven days and recent history in `%APPDATA%\Lilt\statistics.db`. A song counts after five seconds of playback. Switch it off to stop counting; saved plays stay until you clear them. Never uploaded. |
 
 ## Good to know
 
@@ -69,10 +71,13 @@ Everything is saved in `%APPDATA%\Lilt\config.json` and applies as soon as you p
 - **Activity buttons link to Spotify and GitHub.** The optional **Listen on Spotify** button opens the track page when Lilt can resolve it (or a Spotify search otherwise). Every activity also has a **View in GitHub** button that opens [the public Lilt page](https://github.com/ady-exe/lilt); Discord allows both buttons side by side without changing the lyric or song lines. Discord only shows activity buttons to **other people** viewing your profile, not on your own — the buttons in Lilt's dashboard preview are clickable links so you can check where they go.
 - **Card layout and member-list status text are independent.** Pick which line sits on top of the activity card separately from what Discord shows after *"Listening to…"* in server and DM member lists. For example, a song-first card can still show the lyric in member lists. The dashboard preview updates as soon as either choice changes, and existing choices upgrade to the same card they had before.
 - **Seeking uses Spotify's own controls.** The dashboard's progress bar asks Spotify to move to that point. If Spotify says the current track can't be repositioned, Lilt leaves playback alone and shows a message.
-- **Upgrading is a drop-in.** Replace `Lilt.exe`; your Discord Application ID and preferences stay. Coming from 1.0.0, the old Spotify Client ID is ignored and the old `secrets.json` sign-in file is deleted automatically.
+- **Your data survives updates.** Everything Lilt saves lives in `%APPDATA%\Lilt`, separate from `Lilt.exe`: `config.json` (Discord Application ID and preferences), `statistics.db` (optional listening statistics), `lilt.log` (local diagnostic log) and `data-version.json` (a small data-format marker). Replacing `Lilt.exe` keeps them all.
+- **Reset without uninstalling.** Under **Diagnostics → Local data**, **Clear statistics** deletes saved plays but keeps settings and logs, **Clear logs** empties the log but keeps settings and statistics, and **Reset everything** returns every setting to its default and deletes plays and logs. Each asks for a second click. You can also delete files in `%APPDATA%\Lilt` while Lilt is stopped.
+- **Upgrading is a drop-in.** Replace `Lilt.exe`; your Discord Application ID, preferences and listening statistics stay. Coming from 1.0.0, the old Spotify Client ID is ignored and the old `secrets.json` sign-in file is deleted automatically.
 
 ## Version history
 
+- **1.5.0** — Optional local **Listening statistics**: plays, listening time, top artists and songs, a seven-day chart and recent history in `statistics.db`, kept across updates and switchable off at any time. A live **Diagnostics** card shows Spotify, lyrics, Discord, rate-limit waits and the last status update, plus recent log lines, and **Local data** controls clear statistics, clear logs or reset everything.
 - **1.4.4** — Activity card layout (**Lyric first** or **Song first**) and member-list status text (**Song**, **Lyric** or **App name**) are now separate preferences instead of one preset, so any combination works; the dashboard preview updates live as you switch either one, and existing choices upgrade to the same card they had before.
 - **1.4.3** — The buttons in the dashboard status preview are now clickable links that open the song's Spotify page and the public Lilt page, and the dashboard explains that Discord only shows activity buttons to other people, not on your own profile.
 - **1.4.2** — Instrumental text such as `♪ ♪` always stays on its own line and is never joined to a lyric during fast passages, and every activity now has a **View in GitHub** button that opens the public Lilt page alongside the optional Listen on Spotify button.
@@ -98,9 +103,10 @@ Lilt is local-first: no Lilt account, no Lilt server, no analytics.
 | Cover art lookup | Deezer (`api.deezer.com`) first, then Apple's iTunes Search API (`itunes.apple.com`) — song title and artist. The chosen image is loaded from their image servers by Discord and the dashboard. |
 | Spotify page lookup | Deezer (`api.deezer.com`) — song title and artist to match the song and get its ISRC or Deezer ID — then BiniLink (`link.binimum.org`) with that identifier to look up the Spotify track ID. No account is involved. |
 | Discord status | Your local Discord desktop app, over its own IPC pipe. |
-| Local log | `%APPDATA%\Lilt\lilt.log` — a plain-text diagnostic log that stays on your PC. While songs play it records the artist, title and lookup results, so it can show what you listened to recently. It is never uploaded. |
+| Listening statistics (optional) | `%APPDATA%\Lilt\statistics.db` — plays, listening time, top artists and songs, a seven-day chart and recent history, stored only on your PC. Switch **Record listening statistics** off to stop counting, or clear them from the dashboard. |
+| Local log | `%APPDATA%\Lilt\lilt.log` — a plain-text diagnostic log that stays on your PC. While songs play it records the artist, title and lookup results, so it can show what you listened to recently. The dashboard's Diagnostics card shows the newest lines. It is never uploaded. |
 
-The dashboard listens on `127.0.0.1` only and rejects requests from other websites. `%APPDATA%\Lilt` holds only `config.json` and your local diagnostic log (`lilt.log`, rotated to `lilt.log.old` at 512 KB). You can delete both log files while Lilt is stopped to clear that local history.
+The dashboard listens on `127.0.0.1` only and rejects requests from other websites. `%APPDATA%\Lilt` holds only `config.json`, the optional `statistics.db`, `lilt.log` (rotated to `lilt.log.old` at 512 KB) and `data-version.json`. Clear statistics and logs from the dashboard at any time, or delete the files while Lilt is stopped to clear that local history. There is no account, cloud sync or analytics.
 
 ## Troubleshooting
 
@@ -110,18 +116,20 @@ The dashboard listens on `127.0.0.1` only and rejects requests from other websit
 | Discord pill says **Open Discord** | Start the Discord **desktop** app and sign in, then press **Reconnect Discord**. The browser version of Discord can't show Rich Presence. |
 | Discord says **Connected** but nothing appears | Turn on activity sharing in Discord, turn off Spotify's own status, and press **Test Discord status**. |
 | Spotify pill says **Open Spotify** | Open the Spotify desktop app on this PC and play a song. Playback from another device or the web player isn't visible. |
-| Spotify pill says **Problem** | Lilt couldn't read Windows' media session. Hover the pill for the message, restart Lilt, and check `%APPDATA%\Lilt\lilt.log`. |
+| Spotify pill says **Problem** | Lilt couldn't read Windows' media session. Hover the pill for the message, check the **Diagnostics** card, then restart Lilt and look at **Recent log activity** (or `%APPDATA%\Lilt\lilt.log`). |
+| Not sure whether Lilt is working | Check the **Diagnostics** card under Now playing. It shows a live row for Spotify playback, lyrics, Discord, your last status update and statistics, and **Recent log activity** lists the newest log lines. The Discord status row says **Rate-limited** with a countdown while an update waits for Discord's next free slot. |
+| A song didn't count in my statistics | Songs count after five seconds of playback while **Record listening statistics** is on. Pauses and quick skips don't count, and paused time isn't listening time. The Statistics row in Diagnostics confirms whether recording is on. |
 | No cover art, only the music-note icon | Lilt found no confident match for that track; song, lyric and progress still work. |
 | **Lyrics not available** | LRCLIB has no synced lyrics for that track. Instrumentals and podcasts don't have lyrics either. |
 | Lyrics are consistently early or late | Adjust **Lyric delay** in Preferences. |
 | Port 43820 is already in use | If Lilt is already running, launching it again opens the existing dashboard. If another program uses the port, Lilt reports this and exits; start on another port, for example `$env:LILT_PORT=43920; .\Lilt.exe` in PowerShell, then open `http://127.0.0.1:43920`. |
-| Want a clean slate | Close Lilt, delete `%APPDATA%\Lilt`, and paste your Discord Application ID again. |
+| Want a clean slate | Use **Reset everything** under **Diagnostics → Local data** in the dashboard to reset every setting and wipe plays and logs. To remove everything completely, close Lilt and delete `%APPDATA%\Lilt`, then paste your Discord Application ID again if you keep using Lilt. |
 
-`%APPDATA%\Lilt\lilt.log` is a local plain-text log of what Lilt did, including the songs it saw while playing; it is never uploaded, and you can delete it (and `lilt.log.old`) while Lilt is stopped.
+`%APPDATA%\Lilt\lilt.log` is a local plain-text log of what Lilt did, including the songs it saw while playing; it is never uploaded, and you can clear it from the dashboard or delete it (and `lilt.log.old`) while Lilt is stopped.
 
 ## How it works
 
-Lilt reads the Spotify desktop app's playback from Windows' media controls several times a second and fills in the position between readings. It finds synced lyrics on LRCLIB (and remembers them, cover art and the song's Spotify page for songs you play), works out which line — or compact group of short lines during a fast passage — belongs to the current moment, and keeps the lyric and song on their own fixed card lines. Updates are planned a few seconds ahead so they land on free slots in Discord's budget (five per 20 seconds, at least four seconds apart). Scrubbing asks Spotify, through the same Windows media session, to jump to the chosen position. Cover art is looked up separately on Deezer first and Apple's iTunes Search API as fallback, and the song's Spotify page is resolved through Deezer and BiniLink with a search-link fallback.
+Lilt reads the Spotify desktop app's playback from Windows' media controls several times a second and fills in the position between readings. It finds synced lyrics on LRCLIB (and remembers them, cover art and the song's Spotify page for songs you play), works out which line — or compact group of short lines during a fast passage — belongs to the current moment, and keeps the lyric and song on their own fixed card lines. Updates are planned a few seconds ahead so they land on free slots in Discord's budget (five per 20 seconds, at least four seconds apart). Scrubbing asks Spotify, through the same Windows media session, to jump to the chosen position. Cover art is looked up separately on Deezer first and Apple's iTunes Search API as fallback, and the song's Spotify page is resolved through Deezer and BiniLink with a search-link fallback. Separately and locally, Lilt can total your plays and listening time in a small SQLite file and show live diagnostics for each step; neither is uploaded.
 
 Learn more about [Discord Rich Presence](https://discord.com/developers/docs/rich-presence/overview).
 
