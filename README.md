@@ -6,7 +6,7 @@
   <p>Lilt shows the Spotify song you're playing, and the line you're hearing right now, on Discord Rich Presence — in sync with the music.</p>
   <p>
     <a href="https://github.com/ady-exe/lilt/releases/latest"><img alt="Download for Windows 10 and 11" src="https://img.shields.io/badge/download-Windows%2010%20%7C%2011-ff5f8f?style=flat-square&labelColor=1c1d22"></a>
-    <img alt="Version 1.4.3" src="https://img.shields.io/badge/version-1.4.3-a78bfa?style=flat-square&labelColor=1c1d22">
+    <img alt="Version 1.4.4" src="https://img.shields.io/badge/version-1.4.4-a78bfa?style=flat-square&labelColor=1c1d22">
     <img alt="Freeware, source private" src="https://img.shields.io/badge/freeware%20%C2%B7%20source%20private-ffb56b?style=flat-square&labelColor=1c1d22">
   </p>
 </div>
@@ -52,7 +52,8 @@ Everything is saved in `%APPDATA%\Lilt\config.json` and applies as soon as you p
 
 | Setting | What it does |
 | --- | --- |
-| **Discord status text** | What leads your card and shows after *"Listening to…"* in member lists: **Lyric** (default), **Song** or **App name**. |
+| **Activity card layout** | Which line sits on top of your Discord activity card: **Lyric first** (default) or **Song first**. The other line stays below. |
+| **Member-list status text** | What Discord shows after *"Listening to…"* in server and DM member lists: **Song**, **Lyric** (default) or **App name**. Works independently of the card layout. |
 | **Show while paused** | Keeps the current line on Discord while paused, without a progress bar. |
 | **"Listen on Spotify" button** | Adds the Spotify button under the Discord activity, alongside the always-present **View in GitHub** button. It opens the song's Spotify page (or a search for the song when the page can't be found). |
 | **Clickable song and lyrics** | Lets both card lines and the cover on Discord open the same Spotify page or search fallback. |
@@ -66,11 +67,13 @@ Everything is saved in `%APPDATA%\Lilt\config.json` and applies as soon as you p
 - **Links open the song's Spotify page.** Lilt matches the track on Deezer and looks up its Spotify track ID through BiniLink, so the button and links open `open.spotify.com/track/…` when it can. Windows' media session gives Lilt only the title and artist, so for a new, niche or offline lookup the links fall back to a Spotify search (`open.spotify.com/search/…`).
 - **Discord allows five activity updates per 20 seconds, spaced at least four seconds apart.** Slow lyrics stay line by line. When lyric lines arrive faster than that, Lilt groups short upcoming lines into one status that fits Discord's 128-character field limit, for example `Line one, Line two`, and returns to single lines as soon as the lyrics slow down. Instrumental text is never grouped with lyrics. If lines arrive too fast to fit, Lilt shows the line playing at each free update instead of falling behind.
 - **Activity buttons link to Spotify and GitHub.** The optional **Listen on Spotify** button opens the track page when Lilt can resolve it (or a Spotify search otherwise). Every activity also has a **View in GitHub** button that opens [the public Lilt page](https://github.com/ady-exe/lilt); Discord allows both buttons side by side without changing the lyric or song lines. Discord only shows activity buttons to **other people** viewing your profile, not on your own — the buttons in Lilt's dashboard preview are clickable links so you can check where they go.
+- **Card layout and member-list status text are independent.** Pick which line sits on top of the activity card separately from what Discord shows after *"Listening to…"* in server and DM member lists. For example, a song-first card can still show the lyric in member lists. The dashboard preview updates as soon as either choice changes, and existing choices upgrade to the same card they had before.
 - **Seeking uses Spotify's own controls.** The dashboard's progress bar asks Spotify to move to that point. If Spotify says the current track can't be repositioned, Lilt leaves playback alone and shows a message.
 - **Upgrading is a drop-in.** Replace `Lilt.exe`; your Discord Application ID and preferences stay. Coming from 1.0.0, the old Spotify Client ID is ignored and the old `secrets.json` sign-in file is deleted automatically.
 
 ## Version history
 
+- **1.4.4** — Activity card layout (**Lyric first** or **Song first**) and member-list status text (**Song**, **Lyric** or **App name**) are now separate preferences instead of one preset, so any combination works; the dashboard preview updates live as you switch either one, and existing choices upgrade to the same card they had before.
 - **1.4.3** — The buttons in the dashboard status preview are now clickable links that open the song's Spotify page and the public Lilt page, and the dashboard explains that Discord only shows activity buttons to other people, not on your own profile.
 - **1.4.2** — Instrumental text such as `♪ ♪` always stays on its own line and is never joined to a lyric during fast passages, and every activity now has a **View in GitHub** button that opens the public Lilt page alongside the optional Listen on Spotify button.
 - **1.4.1** — Lyrics are sent whole up to Discord's 128-character field limit instead of being shortened at 34 characters, the album hover text is removed from cover art, and a busy dashboard port is handled safely: launching again opens the running dashboard only when Lilt is confirmed, otherwise Lilt reports the port conflict and suggests `LILT_PORT`.
