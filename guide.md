@@ -256,4 +256,6 @@ Not right now — Lilt is a Windows 10/11 app.
 
 https://github.com/user-attachments/assets/8cbac416-b763-40f6-b59d-549e3159678d
 
+---
+
 All done — enjoy the music! For what's new, see the [README](README.md), or report a problem on the [issues page](https://github.com/ady-exe/lilt/issues).
