@@ -11,6 +11,8 @@
   </p>
 </div>
 
+[🎬 Watch our trailer!](https://github.com/ady-exe/lilt/blob/main/docs/lilt-trailer.mp4)
+
 ![The Lilt dashboard while Blinding Lights by The Weeknd is playing](docs/dashboard.png)
 
 ## Download
