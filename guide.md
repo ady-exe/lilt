@@ -1,3 +1,4 @@
+
 # Lilt setup guide
 
 This walkthrough takes you from a fresh download to a live lyric on your Discord profile. It takes about **five minutes**, and everything you need is free — a free Spotify account works, with no Premium and no Spotify Developer app.
@@ -24,6 +25,11 @@ Here's how Lilt looks on Discord once it's set up:
 8. [Troubleshooting](#troubleshooting)
 9. [Questions and answers](#questions-and-answers)
 10. [Setup checklist](#setup-checklist)
+11. [Video](#video)
+
+
+https://github.com/user-attachments/assets/8cbac416-b763-40f6-b59d-549e3159678d
+
 
 ## Before you start
 
@@ -245,5 +251,9 @@ Not right now — Lilt is a Windows 10/11 app.
 - [ ] A song is playing in the Spotify desktop app; the Spotify pill shows **Listening**
 - [ ] The Now playing card shows the song, lyric line and progress bar
 - [ ] Discord shows **Listening to Lilt** with the song and lyric
+
+## Video
+
+https://github.com/user-attachments/assets/8cbac416-b763-40f6-b59d-549e3159678d
 
 All done — enjoy the music! For what's new, see the [README](README.md), or report a problem on the [issues page](https://github.com/ady-exe/lilt/issues).
