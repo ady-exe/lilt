@@ -148,14 +148,14 @@ As you pick a **Discord status text** option, the preview beneath it shows how y
 - **Starting Lilt:** double-click `Lilt.exe`. The dashboard opens automatically; keep the console open (minimised is fine) and keep both the Discord and Spotify desktop apps running. **Ctrl+C** in the console or closing the window stops Lilt and removes your Discord activity.
 - **Start with Windows (optional):** press `Win+R`, type `shell:startup` and press Enter. In the folder that opens, right-click → **New → Shortcut**, browse to `Lilt.exe`, and finish the wizard. Lilt starts when you sign in and opens the dashboard (add `--no-open` to the shortcut's *Target* if you'd rather it didn't).
 - **Start without opening the browser:** run `Lilt.exe --no-open` and open the dashboard address yourself.
-- **Another port:** if port 43820 is taken, start Lilt on a different port. In PowerShell:
+- **Another port:** if port 43820 is taken by another program, start Lilt on a different port. If Lilt itself is already running, launching it again just opens the existing dashboard. In PowerShell:
 
   ```powershell
   $env:LILT_PORT = "43920"; .\Lilt.exe
   ```
 
   Then open <http://127.0.0.1:43920>. In Command Prompt use `set LILT_PORT=43920 && Lilt.exe`.
-- **Where Lilt keeps things:** `%APPDATA%\Lilt` contains `config.json` (your Discord Application ID and preferences) and `lilt.log` (a short plain-text log that helps if something goes wrong).
+- **Where Lilt keeps things:** `%APPDATA%\Lilt` contains `config.json` (your Discord Application ID and preferences) and `lilt.log` (a local plain-text log that helps if something goes wrong). While music plays, `lilt.log` records the artist, title and lookup results, so it can show what you listened to recently. It never leaves your PC, rotates to `lilt.log.old` at 512 KB, and you can delete both files while Lilt is stopped if you want to clear it.
 - **Upgrading:** replace `Lilt.exe` with the new release. Your settings are kept.
 
 ## Troubleshooting
@@ -175,7 +175,7 @@ As you pick a **Discord status text** option, the preview beneath it shows how y
 | Lyrics are consistently early or late | Set a **Lyric delay** in Preferences (positive = later, negative = earlier) and save. |
 | Seeking shows a message and doesn't move | Spotify refused or the current item doesn't allow moving its position. Playback is left where it was; try again on a regular track. |
 | Status disappears when Spotify is paused, closed or playing an ad | Check **Show while paused** for pauses. Closing Spotify and ads deliberately clear the activity until music resumes. |
-| Port 43820 is already in use | Start Lilt on another port (see [Everyday use](#everyday-use)). |
+| Port 43820 is already in use | If an existing Lilt is running, launch it again to open its dashboard. If another program owns the port, start Lilt on another port (see [Everyday use](#everyday-use)). |
 | Windows warns about the app when downloading or starting it | Lilt isn't code-signed, so SmartScreen may warn. Check the SHA-256 hash if you like, then choose **More info → Run anyway**. |
 | Still stuck | Open `%APPDATA%\Lilt\lilt.log` — it's plain text and usually says what went wrong. Include the relevant lines when [opening an issue](https://github.com/ady-exe/lilt/issues). |
 
@@ -227,7 +227,7 @@ Close Lilt, delete `Lilt.exe`, and delete the folder `%APPDATA%\Lilt`. If you li
 
 **Does Lilt collect data or send it anywhere?**
 
-No. Lilt has no accounts, servers or analytics. It talks only to LRCLIB (song details to find lyrics), Deezer (title and artist to look for cover art and match the song for its Spotify page), Apple's iTunes Search API (title and artist for cover art), BiniLink (the matched song's ISRC or Deezer track ID, to look up its Spotify track ID) and your local Discord app. It never contacts Spotify's servers and has no Spotify login.
+No. Lilt has no accounts, servers or analytics. It talks only to LRCLIB (song details to find lyrics), Deezer (title and artist to look for cover art and match the song for its Spotify page), Apple's iTunes Search API (title and artist for cover art), BiniLink (the matched song's ISRC or Deezer track ID, to look up its Spotify track ID) and your local Discord app. It never contacts Spotify's servers and has no Spotify login. A local plain-text log (`%APPDATA%\Lilt\lilt.log`, rotated to `lilt.log.old`) records startup messages, the songs Lilt sees and lookup results to help with troubleshooting; it is never uploaded, and you can delete it while Lilt is stopped.
 
 **Is there a Mac or Linux version?**
 

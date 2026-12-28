@@ -17,7 +17,7 @@
 
 **[Download Lilt.exe](https://github.com/ady-exe/lilt/releases/latest/download/Lilt.exe)** · [All releases](https://github.com/ady-exe/lilt/releases) · [SHA-256 checksum](https://github.com/ady-exe/lilt/releases/latest/download/SHA256SUMS.txt)
 
-- **Windows 10 or 11, 64-bit.** One file of about 89 MB with its own runtime. No installer and no admin rights.
+- **Windows 10 or 11, 64-bit.** One file of about 90 MB with its own runtime. No installer and no admin rights.
 - **Spotify desktop app on this same PC only.** Lilt reads the playback of the Spotify desktop app running alongside Discord on this Windows PC. Playback on another device or in the Spotify web player will not appear.
 - **Any Spotify account, free or Premium.** No Premium subscription, no Spotify Developer app, no Client ID and no Spotify login.
 - **Unsigned freeware.** Lilt is closed-source freeware (the source is kept private). There is no paid code-signing certificate, so Windows SmartScreen may say *"Windows protected your PC"* — choose **More info → Run anyway**. You can check the download first: in PowerShell run `Get-FileHash .\Lilt.exe -Algorithm SHA256` and compare it with `SHA256SUMS.txt`.
@@ -91,8 +91,9 @@ Lilt is local-first: no Lilt account, no Lilt server, no analytics.
 | Cover art lookup | Deezer (`api.deezer.com`) first, then Apple's iTunes Search API (`itunes.apple.com`) — song title and artist. The chosen image is loaded from their image servers by Discord and the dashboard. |
 | Spotify page lookup | Deezer (`api.deezer.com`) — song title and artist to match the song and get its ISRC or Deezer ID — then BiniLink (`link.binimum.org`) with that identifier to look up the Spotify track ID. No account is involved. |
 | Discord status | Your local Discord desktop app, over its own IPC pipe. |
+| Local log | `%APPDATA%\Lilt\lilt.log` — a plain-text diagnostic log that stays on your PC. While songs play it records the artist, title and lookup results, so it can show what you listened to recently. It is never uploaded. |
 
-The dashboard listens on `127.0.0.1` only and rejects requests from other websites. `%APPDATA%\Lilt` holds just `config.json` and `lilt.log`.
+The dashboard listens on `127.0.0.1` only and rejects requests from other websites. `%APPDATA%\Lilt` holds only `config.json` and your local diagnostic log (`lilt.log`, rotated to `lilt.log.old` at 512 KB). You can delete both log files while Lilt is stopped to clear that local history.
 
 ## Troubleshooting
 
@@ -106,10 +107,10 @@ The dashboard listens on `127.0.0.1` only and rejects requests from other websit
 | No cover art, only the music-note icon | Lilt found no confident match for that track; song, lyric and progress still work. |
 | **Lyrics not available** | LRCLIB has no synced lyrics for that track. Instrumentals and podcasts don't have lyrics either. |
 | Lyrics are consistently early or late | Adjust **Lyric delay** in Preferences. |
-| Port 43820 is already in use | Start on another port, for example `$env:LILT_PORT=43920; .\Lilt.exe` in PowerShell, then open `http://127.0.0.1:43920`. |
+| Port 43820 is already in use | If Lilt is already running, launching it again opens the existing dashboard. If another program uses the port, start on another port, for example `$env:LILT_PORT=43920; .\Lilt.exe` in PowerShell, then open `http://127.0.0.1:43920`. |
 | Want a clean slate | Close Lilt, delete `%APPDATA%\Lilt`, and paste your Discord Application ID again. |
 
-`%APPDATA%\Lilt\lilt.log` is a short plain-text history of what Lilt tried to do.
+`%APPDATA%\Lilt\lilt.log` is a local plain-text log of what Lilt did, including the songs it saw while playing; it is never uploaded, and you can delete it (and `lilt.log.old`) while Lilt is stopped.
 
 ## How it works
 
@@ -129,19 +130,14 @@ Learn more about [Discord Rich Presence](https://discord.com/developers/docs/ric
 
 ## Important
 
-This tool is partially AI.
+Lilt's application code is human-written. AI assistance was used for the documentation, visual assets and parts of the dashboard styling.
 
-Yes, I can programme/code in many languages fluently, I just wanted this kind of tool quickly, and didn't have time to commit to it fully.
+- **Application code** — written by hand: Windows media-session playback, seeking, lyric matching, Discord Rich Presence, dashboard behaviour and the local server.
+- **Documentation** — `README.md` and `guide.md` were drafted and edited with AI assistance, then reviewed and checked against how Lilt behaves.
+- **Artwork and illustrations** — the app icon and the illustrative images in `docs/` (such as the Discord preview) were created with AI tools. The dashboard and guide screenshots are captures of the real Lilt interface.
+- **Styling** — parts of the dashboard CSS (served at `http://127.0.0.1:43820`) were written with AI assistance.
 
-**The parts that are written by AI are the following:**
-- guide.md
-- readme.md (excluding this portion)
-- any images that you find on the tool (such as the icon, the images in the readme, etc)
-- parts of the CSS on https://127.0.0.1:43820
-
-All genuine code is human-written by myself, as this kind of tool is fairly simple. I just don't have experience in GFX, and couldn't be bothered to write out the guide/readme.
-The model I used is Deepseek 4.1 via Opencode
-This is also written in "important.md"
+The main AI tools used were DeepSeek 4.1 via OpenCode. This disclosure is also in [important.md](important.md).
 
 ---
 

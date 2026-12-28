@@ -4,6 +4,7 @@ Lilt 1.4.0 is out now, with a live Discord status preview, a lyric-first card th
 
 Still on the wishlist:
 
+- Windows polish: a tray icon, minimise to tray, launch with Windows, and smoother shutdown/restart
 - macOS support
 - Linux support
 - More Discord RPC styling options
