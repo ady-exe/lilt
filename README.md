@@ -11,8 +11,9 @@
   </p>
 </div>
 
-<div align="center">
-  [🎬 Watch our trailer!](https://github.com/ady-exe/lilt/releases/tag/trailer)
+<p align="center">
+  <a href="https://github.com/ady-exe/lilt/releases/tag/trailer">🎬 Watch our trailer!</a>
+</p>
 
 ![The Lilt dashboard while Blinding Lights by The Weeknd is playing](docs/dashboard.png)
 
