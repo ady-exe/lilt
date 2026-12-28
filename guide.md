@@ -58,13 +58,14 @@ The Application ID is not a password. Lilt ships without any shared IDs, so this
 
 ![The Lilt dashboard](docs/dashboard.png)
 
-The dashboard has five cards:
+The dashboard is split into four tabs:
 
-- **Now playing** (top left) — album art, song, artist, the current lyric line and a progress bar you can drag to seek.
-- **Connections** (top right) — where your Discord Application ID goes, plus **Test Discord status** and **Reconnect Discord**.
-- **Preferences** (right, below Connections) — choose your **Activity card layout** (**Lyric first** or **Song first**) and **Member-list status text** (**Song**, **Lyric** or **App name**) independently, see a live preview of your member-list line and activity card update as you switch, and tweak how your status looks and behaves.
-- **Diagnostics** (left, below Now playing) — live checks for Spotify, lyrics, Discord, your last Discord status update and statistics, plus recent log activity, where Lilt keeps its files and buttons to reset local data.
-- **Listening statistics** (across the bottom) — optional local counts of your listening: total time, songs played, top artists and songs, the last seven days and recent history. Turn them off or clear them at any time; nothing is uploaded.
+- **Now playing** (the default tab) — the live card with album art, song, artist, the current lyric line and a progress bar you can drag to seek. The Spotify and Discord status pills stay in the top-right corner on every tab.
+- **Customize** — **Connections** (where your Discord Application ID goes, plus **Test Discord status** and **Reconnect Discord**) next to **Preferences**, where you choose your **Activity card layout** and **Member-list status text**, see a live preview that updates as you switch, and tweak how your status looks and behaves.
+- **Statistics** — optional local counts of your listening: total time, songs played, top artists and songs, the last seven days and recent history. Turn them off or clear them at any time; nothing is uploaded.
+- **Logs** — live **Diagnostics** (whether Spotify, lyrics, Discord and your last status update are working, plus recent log activity) and **Local data** (where Lilt keeps its files and the buttons to clear statistics, clear logs or reset everything).
+
+Click a tab to switch, or use the left/right arrow keys (**Home** and **End** jump to the first and last tab). The open tab is kept in the address — for example <http://127.0.0.1:43820/#statistics> opens Statistics directly — so reloading keeps you where you were.
 
 > If Lilt is already running, launching `Lilt.exe` again just opens the existing dashboard. If another program uses port 43820, see [Everyday use](#everyday-use).
 
@@ -75,7 +76,7 @@ The dashboard has five cards:
 3. On the **General Information** page, find **Application ID** and click **Copy**. It's a 17–20 digit number such as `123456789012345678`.
 4. Back in the Lilt dashboard, under **Connections → Discord Application ID**, paste the number and press **Save changes**. You should see a *"Connections saved."* message.
 
-![The Connections card](docs/guide-connections.png)
+![The Connections and Preferences cards on the Customize tab](docs/guide-customize.png)
 
 > The ID in this picture is only an example.
 
@@ -131,18 +132,20 @@ A few things that are completely normal:
 
 ## Step 5: Adjust your preferences
 
-The **Preferences** card controls how your status looks and behaves. Change what you like and press **Save preferences** — it applies immediately, even while a song is playing.
+On the **Customize** tab, the **Preferences** card controls how your status looks and behaves. Change what you like and press **Save preferences** — it applies immediately, even while a song is playing.
 
 As you pick an **Activity card layout** or **Member-list status text** option, the preview beneath them updates straight away to show how your member-list line and activity card will look — using the current song when Spotify is playing, or an example song otherwise. Discord only changes the line after *"Listening to…"* in **server and DM member lists**; your profile and the full activity card always show both lines. Discord also hides activity buttons from the account that owns them, so the two buttons in the preview are clickable links you can use to check where they go.
 
-The **Record listening statistics** switch in the Listening statistics card is separate from **Save preferences** and applies the moment you flip it.
+The **Record listening statistics** switch at the top of the **Statistics** tab is separate from **Save preferences** and applies the moment you flip it.
+
+![The Statistics tab](docs/guide-statistics.png)
 
 | Setting | What it does |
 | --- | --- |
 | **Activity card layout** | Which line sits on top of your Discord activity card: **Lyric first** (default) puts the current lyric on top with `Song — Artist` below; **Song first** puts `Song — Artist` on top with the lyric below. |
 | **Member-list status text** | What Discord shows after *"Listening to…"* in **server and DM member lists**: **Song**, **Lyric** (default) or **App name** (your app's name, for example *Lilt*). It works with either card layout and never reorders the card lines. |
 | **Show while paused** | Keeps the current line on Discord while paused, without a progress bar. Turn it off to clear the status when you pause. |
-| **Record listening statistics** | Optional and on by default, in the **Listening statistics** card. Counts plays, listening time, top artists and songs, the last seven days and recent history in `statistics.db` inside Lilt's data folder. A song counts once it has played for five seconds. Switch it off to stop counting; saved plays stay until you clear them. Nothing is uploaded. |
+| **Record listening statistics** | Optional and on by default, at the top of the **Statistics** tab. Counts plays, listening time, top artists and songs, the last seven days and recent history in `statistics.db` inside Lilt's data folder. A song counts once it has played for five seconds. Switch it off to stop counting; saved plays stay until you clear them. Nothing is uploaded. |
 | **"Listen on Spotify" button** | Adds the Listen on Spotify button under the activity on Discord, alongside the always-present **View in GitHub** button. It opens the song's actual Spotify track page, or a Spotify search for the song if the page couldn't be found. |
 | **Clickable song and lyrics** | Makes both card text lines and the cover art open the song's Spotify track page (or the search fallback) on Discord. |
 | **Instrumental text** | What to show when there's no lyric line: intros, breaks and instrumentals. Default is `♪ ♪`; any short text or emoji works (up to Discord's 128-character field limit). |
@@ -151,6 +154,8 @@ The **Record listening statistics** switch in the Listening statistics card is s
 > **Why a search fallback?** Windows' media session tells Lilt the song and artist, but not Spotify's track ID. Lilt matches the song on Deezer and asks BiniLink for the Spotify track ID behind its ISRC (or Deezer ID). For songs it can't resolve, the button and links fall back to opening Spotify with a search for *"Artist Title"*.
 
 ## Everyday use
+
+![The Logs tab: live diagnostics next to Local data and its reset buttons](docs/guide-logs.png)
 
 - **Starting Lilt:** double-click `Lilt.exe`. The dashboard opens automatically; keep the console open (minimised is fine) and keep both the Discord and Spotify desktop apps running. **Ctrl+C** in the console or closing the window stops Lilt and removes your Discord activity.
 - **Start with Windows (optional):** press `Win+R`, type `shell:startup` and press Enter. In the folder that opens, right-click → **New → Shortcut**, browse to `Lilt.exe`, and finish the wizard. Lilt starts when you sign in and opens the dashboard (add `--no-open` to the shortcut's *Target* if you'd rather it didn't).
@@ -162,10 +167,10 @@ The **Record listening statistics** switch in the Listening statistics card is s
   ```
 
   Then open <http://127.0.0.1:43920>. In Command Prompt use `set LILT_PORT=43920 && Lilt.exe`.
-- **Checking that everything works:** the **Diagnostics** card under Now playing shows a live check for each part of Lilt — whether Spotify playback is detected, whether lyrics were found, whether Discord is connected, whether your last status update reached Discord (or is waiting for a rate-limit slot) and whether statistics are being recorded. A green dot is healthy, amber is usually a normal wait and red points at the problem. Open **Recent log activity** to read the newest log lines without opening the file.
+- **Checking that everything works:** open the **Logs** tab. Its **Diagnostics** card shows a live check for each part of Lilt — whether Spotify playback is detected, whether lyrics were found, whether Discord is connected, whether your last status update reached Discord (or is waiting for a rate-limit slot) and whether statistics are being recorded. A green dot is healthy, amber is usually a normal wait and red points at the problem. Open **Recent log activity** to read the newest log lines without opening the file.
 - **Where Lilt keeps things:** `%APPDATA%\Lilt` holds `config.json` (your Discord Application ID and preferences), `statistics.db` (optional listening statistics), `lilt.log` (a local plain-text log that helps if something goes wrong) and `data-version.json` (a small marker recording the data format). `lilt.log` rotates to `lilt.log.old` at 512 KB and records the artist, title and lookup results while music plays, so it can show what you listened to recently. Nothing in this folder is uploaded.
-- **Listening statistics:** the **Listening statistics** card totals your plays and listening time on this PC, with top artists and songs, a seven-day chart and recent history. Plays are written to `statistics.db` as you listen (and any song in progress is saved when you stop Lilt), so they survive closing Lilt and replacing `Lilt.exe` for an update. Switch **Record listening statistics** off if you'd rather not keep them; the card still shows what was already saved.
-- **Clearing your local data:** under **Diagnostics → Local data**, **Clear statistics** deletes saved plays but keeps your settings and logs, **Clear logs** empties the log but keeps your settings and statistics, and **Reset everything** returns every setting to its default and deletes plays and logs for a completely fresh start. Each asks for a second click to confirm. You can also delete files in `%APPDATA%\Lilt` yourself while Lilt is stopped.
+- **Listening statistics:** the **Statistics** tab totals your plays and listening time on this PC, with top artists and songs, a seven-day chart and recent history. Plays are written to `statistics.db` as you listen (and any song in progress is saved when you stop Lilt), so they survive closing Lilt and replacing `Lilt.exe` for an update. Switch **Record listening statistics** off if you'd rather not keep them; the card still shows what was already saved.
+- **Clearing your local data:** on the **Logs** tab under **Local data**, **Clear statistics** deletes saved plays but keeps your settings and logs, **Clear logs** empties the log but keeps your settings and statistics, and **Reset everything** returns every setting to its default and deletes plays and logs for a completely fresh start. Each asks for a second click to confirm. You can also delete files in `%APPDATA%\Lilt` yourself while Lilt is stopped.
 - **Upgrading:** replace `Lilt.exe` with the new release. Your settings, Discord Application ID and listening statistics are kept.
 
 ## Troubleshooting
@@ -188,10 +193,10 @@ The **Record listening statistics** switch in the Listening statistics card is s
 | Status disappears when Spotify is paused, closed or playing an ad | Check **Show while paused** for pauses. Closing Spotify and ads deliberately clear the activity until music resumes. |
 | Port 43820 is already in use | If an existing Lilt is running, Lilt just opens its dashboard. If another program owns the port, Lilt reports the problem in the console and closes; start it on another port (see [Everyday use](#everyday-use)). |
 | Windows warns about the app when downloading or starting it | Lilt isn't code-signed, so SmartScreen may warn. Check the SHA-256 hash if you like, then choose **More info → Run anyway**. |
-| Not sure whether Lilt is working | Check the **Diagnostics** card under Now playing. It shows a live row for Spotify playback, lyrics, Discord, your last status update and statistics, and **Recent log activity** lists the newest log lines. The Discord status row says **Rate-limited** with a countdown while an update waits for Discord's next free slot. |
+| Not sure whether Lilt is working | Open the **Logs** tab and check the **Diagnostics** card. It shows a live row for Spotify playback, lyrics, Discord, your last status update and statistics, and **Recent log activity** lists the newest log lines. The Discord status row says **Rate-limited** with a countdown while an update waits for Discord's next free slot. |
 | A song didn't count in my statistics | Songs count after five seconds of playback while **Record listening statistics** is on. Pauses and quick skips don't count, and paused time isn't listening time. The Statistics row in Diagnostics confirms whether recording is on. |
-| I want to clear my listening history | Under **Diagnostics → Local data**, press **Clear statistics** (keeps settings and logs) or **Reset everything** (fresh start). You can also delete `%APPDATA%\Lilt\statistics.db` while Lilt is stopped. |
-| Still stuck | Open **Diagnostics → Recent log activity**, or open `%APPDATA%\Lilt\lilt.log` — it's plain text and usually says what went wrong. Include the relevant lines when [opening an issue](https://github.com/ady-exe/lilt/issues). |
+| I want to clear my listening history | On the **Logs** tab under **Local data**, press **Clear statistics** (keeps settings and logs) or **Reset everything** (fresh start). You can also delete `%APPDATA%\Lilt\statistics.db` while Lilt is stopped. |
+| Still stuck | Open **Logs → Recent log activity**, or open `%APPDATA%\Lilt\lilt.log` — it's plain text and usually says what went wrong. Include the relevant lines when [opening an issue](https://github.com/ady-exe/lilt/issues). |
 
 ## Questions and answers
 
@@ -217,11 +222,11 @@ No. Lilt never asks you to sign in to Spotify and never receives Spotify credent
 
 **Does Lilt keep statistics? Can I turn them off?**
 
-Optionally, and only on this PC. The **Listening statistics** card can count your plays, listening time, top artists and songs, a seven-day chart and recent history in `statistics.db` inside `%APPDATA%\Lilt`. Recording is on by default so the card has something to show; switch **Record listening statistics** off at any time to stop counting. Saved plays stay until you clear them. Nothing is uploaded or synced, and replacing `Lilt.exe` for an update keeps them.
+Optionally, and only on this PC. The **Statistics** tab can count your plays, listening time, top artists and songs, a seven-day chart and recent history in `statistics.db` inside `%APPDATA%\Lilt`. Recording is on by default so the card has something to show; switch **Record listening statistics** off at any time to stop counting. Saved plays stay until you clear them. Nothing is uploaded or synced, and replacing `Lilt.exe` for an update keeps them.
 
 **How do I clear statistics, logs or everything?**
 
-Under **Diagnostics → Local data** in the dashboard: **Clear statistics** deletes saved plays but keeps your settings and logs; **Clear logs** empties `lilt.log` but keeps your settings and statistics; **Reset everything** returns every setting to its default and deletes plays and logs. Each asks for a second click. You can also delete the files in `%APPDATA%\Lilt` while Lilt is stopped.
+On the **Logs** tab under **Local data**: **Clear statistics** deletes saved plays but keeps your settings and logs; **Clear logs** empties `lilt.log` but keeps your settings and statistics; **Reset everything** returns every setting to its default and deletes plays and logs. Each asks for a second click. You can also delete the files in `%APPDATA%\Lilt` while Lilt is stopped.
 
 **Why can't I see my status on Discord?**
 
@@ -241,11 +246,11 @@ Ads clear your activity and the music brings it back. Local files appear like an
 
 **How do I upgrade from an older version?**
 
-Replace `Lilt.exe`. Your Discord Application ID, preferences and listening statistics are kept. Version 1.5.0 adds optional local **Listening statistics** (plays, listening time, top artists and songs, a seven-day chart and recent history saved in `statistics.db`) and a live **Diagnostics** card to the dashboard, showing whether Spotify, lyrics, Discord and your last status update are working, with recent log lines and **Clear statistics**, **Clear logs** and **Reset everything** controls. Statistics start counting straight away and can be switched off at any time. Version 1.4.4 splits the old presets into two independent choices: **Activity card layout** (Lyric first or Song first) sets which line sits on top of the card, and **Member-list status text** (Song, Lyric or App name) sets what appears after *"Listening to…"* in server and DM member lists. Any combination works, the preview updates as soon as either choice changes, and existing choices upgrade to the same card they had before (Song stays song-first; Lyric and App name stay lyric-first). It keeps 1.4.3's clickable buttons in the dashboard preview and the note that Discord only shows activity buttons to other people, not on your own profile. It also keeps 1.4.2's standalone instrumental text and always-present **View in GitHub** button, everything from 1.4.1 — full lyrics up to Discord's 128-character field limit, no album hover text and safer busy-port handling — and from 1.4.0: a live Discord status preview, clickable links on both card lines, fixed card lines that never swap, updates spaced at least four seconds apart, actual Spotify track pages from the button and links, and artwork-only updates that never delay lyrics; older `details`/`state`/`name` configs are migrated automatically. It keeps the free-Spotify, no-login setup from 1.1.0, automatic fast-lyric grouping from 1.2.0, improved cover-art lookup from 1.2.2 and dashboard seeking from 1.3.0. Coming from 1.0.0, Lilt ignores the old Spotify Client ID and automatically deletes the old Spotify sign-in file (`secrets.json`).
+Replace `Lilt.exe`. Your Discord Application ID, preferences and listening statistics are kept. Version 1.6.0 splits the dashboard into four tabs — **Now playing**, **Customize**, **Statistics** and **Logs** — so each part has room to breathe: Connections and Preferences are under Customize, listening counts under Statistics, and live diagnostics, recent log lines and Local data under Logs. Links like `#statistics` open a tab directly, a reload keeps the tab you were on, and the left/right arrow keys (plus Home and End) move between tabs. Version 1.5.0 adds optional local **Listening statistics** (plays, listening time, top artists and songs, a seven-day chart and recent history saved in `statistics.db`) and a live **Diagnostics** card to the dashboard, showing whether Spotify, lyrics, Discord and your last status update are working, with recent log lines and **Clear statistics**, **Clear logs** and **Reset everything** controls. Statistics start counting straight away and can be switched off at any time. Version 1.4.4 splits the old presets into two independent choices: **Activity card layout** (Lyric first or Song first) sets which line sits on top of the card, and **Member-list status text** (Song, Lyric or App name) sets what appears after *"Listening to…"* in server and DM member lists. Any combination works, the preview updates as soon as either choice changes, and existing choices upgrade to the same card they had before (Song stays song-first; Lyric and App name stay lyric-first). It keeps 1.4.3's clickable buttons in the dashboard preview and the note that Discord only shows activity buttons to other people, not on your own profile. It also keeps 1.4.2's standalone instrumental text and always-present **View in GitHub** button, everything from 1.4.1 — full lyrics up to Discord's 128-character field limit, no album hover text and safer busy-port handling — and from 1.4.0: a live Discord status preview, clickable links on both card lines, fixed card lines that never swap, updates spaced at least four seconds apart, actual Spotify track pages from the button and links, and artwork-only updates that never delay lyrics; older `details`/`state`/`name` configs are migrated automatically. It keeps the free-Spotify, no-login setup from 1.1.0, automatic fast-lyric grouping from 1.2.0, improved cover-art lookup from 1.2.2 and dashboard seeking from 1.3.0. Coming from 1.0.0, Lilt ignores the old Spotify Client ID and automatically deletes the old Spotify sign-in file (`secrets.json`).
 
 **How do I uninstall everything?**
 
-Close Lilt, delete `Lilt.exe`, and delete the folder `%APPDATA%\Lilt` (this removes your settings, statistics and log). If you like, also delete the Discord application you created in the Discord Developer Portal. For a fresh start without uninstalling, use **Reset everything** under Diagnostics → Local data.
+Close Lilt, delete `Lilt.exe`, and delete the folder `%APPDATA%\Lilt` (this removes your settings, statistics and log). If you like, also delete the Discord application you created in the Discord Developer Portal. For a fresh start without uninstalling, use **Reset everything** on the **Logs** tab under **Local data**.
 
 **Does Lilt collect data or send it anywhere?**
 
@@ -265,7 +270,7 @@ Not right now — Lilt is a Windows 10/11 app.
 - [ ] A song is playing in the Spotify desktop app; the Spotify pill shows **Listening**
 - [ ] The Now playing card shows the song, lyric line and progress bar
 - [ ] Discord shows **Listening to Lilt** with the song and lyric
-- [ ] *(Optional)* The **Diagnostics** card shows green rows for Spotify desktop, Lyrics, Discord and Discord status
-- [ ] *(Optional)* **Listening statistics** is counting plays, or you've switched **Record listening statistics** off if you'd rather not keep them
+- [ ] *(Optional)* On the **Logs** tab, the **Diagnostics** card shows green rows for Spotify desktop, Lyrics, Discord and Discord status
+- [ ] *(Optional)* The **Statistics** tab is counting plays, or you've switched **Record listening statistics** off if you'd rather not keep them
 
 All done — enjoy the music! For what's new, see the [README](README.md), or report a problem on the [issues page](https://github.com/ady-exe/lilt/issues).
