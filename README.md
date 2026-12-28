@@ -6,7 +6,7 @@
   <p>Lilt shows the Spotify song you're playing, and the line you're hearing right now, on Discord Rich Presence — in sync with the music.</p>
   <p>
     <a href="https://github.com/ady-exe/lilt/releases/latest"><img alt="Download for Windows 10 and 11" src="https://img.shields.io/badge/download-Windows%2010%20%7C%2011-ff5f8f?style=flat-square&labelColor=1c1d22"></a>
-    <img alt="Version 1.4.1" src="https://img.shields.io/badge/version-1.4.1-a78bfa?style=flat-square&labelColor=1c1d22">
+    <img alt="Version 1.4.2" src="https://img.shields.io/badge/version-1.4.2-a78bfa?style=flat-square&labelColor=1c1d22">
     <img alt="Freeware, source private" src="https://img.shields.io/badge/freeware%20%C2%B7%20source%20private-ffb56b?style=flat-square&labelColor=1c1d22">
   </p>
 </div>
@@ -71,6 +71,7 @@ Everything is saved in `%APPDATA%\Lilt\config.json` and applies as soon as you p
 
 ## Version history
 
+- **1.4.2** — Instrumental text such as `♪ ♪` always stays on its own line and is never joined to a lyric during fast passages, and every activity now has a **View in GitHub** button that opens the public Lilt page alongside the optional Listen on Spotify button.
 - **1.4.1** — Lyrics are sent whole up to Discord's 128-character field limit instead of being shortened at 34 characters, the album hover text is removed from cover art, and a busy dashboard port is handled safely: launching again opens the running dashboard only when Lilt is confirmed, otherwise Lilt reports the port conflict and suggests `LILT_PORT`.
 - **1.4.0** — Live Discord status preview and a lyric-first card by default, with Song/Lyric/App name choosing what leads; the lyric and song keep fixed card lines so they never swap places; links on both card lines; the Listen on Spotify button and links open the song's actual Spotify page when it can be resolved; updates spaced at least four seconds apart; artwork-only updates no longer delay lyrics.
 - **1.3.0** — Drag the progress bar to scrub within the current song; choose Song, Lyric or App name for your Discord member-list status text; refreshed dashboard styling.
