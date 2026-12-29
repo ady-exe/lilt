@@ -7,7 +7,7 @@
   <p>
     <a href="https://github.com/ady-exe/lilt/releases/latest"><img alt="Download for Windows 10 and 11" src="https://img.shields.io/badge/download-Windows%2010%20%7C%2011-ff5f8f?style=flat-square&labelColor=1c1d22"></a>
     <img alt="Version 2.4.3" src="https://img.shields.io/badge/version-2.4.3-a78bfa?style=flat-square&labelColor=1c1d22">
-    <img alt="Freeware, source private" src="https://img.shields.io/badge/freeware%20%C2%B7%20source%20private-ffb56b?style=flat-square&labelColor=1c1d22">
+    <a href="LICENSE"><img alt="Open source under the MIT License" src="https://img.shields.io/badge/license-MIT-3fb950?style=flat-square&labelColor=1c1d22"></a>
   </p>
 </div>
 
@@ -22,9 +22,10 @@
 **[Download Lilt.exe](https://github.com/ady-exe/lilt/releases/latest/download/Lilt.exe)** · [All releases](https://github.com/ady-exe/lilt/releases) · [SHA-256 checksum](https://github.com/ady-exe/lilt/releases/latest/download/SHA256SUMS.txt)
 
 - **Windows 10 or 11, 64-bit.** One file of about 93 MB (under 100 MB) with its own runtime. No installer, no console window and **no administrator rights** (no UAC prompt).
+- **Free and open source (MIT).** Use it, modify it and share it freely, including in commercial projects — just keep the copyright and licence notice. The source code is at [ady-exe/lilt-source](https://github.com/ady-exe/lilt-source) under the [MIT License](LICENSE).
 - **Spotify desktop app on this same PC only.** Lilt reads the playback of the Spotify desktop app running alongside Discord on this Windows PC. Playback on another device or in the Spotify web player will not appear.
 - **Any Spotify account, free or Premium.** No Premium subscription, no Spotify Developer app, no Client ID and no Spotify login.
-- **Unsigned freeware.** Lilt is closed-source freeware (the source is kept private). There is no paid code-signing certificate, so Windows SmartScreen may say *"Windows protected your PC"* — choose **More info → Run anyway**. That warning is about trust in a new unsigned download, not about permissions: Lilt runs as a normal user and never asks for administrator rights. You can check the download first: in PowerShell run `Get-FileHash .\Lilt.exe -Algorithm SHA256` and compare it with `SHA256SUMS.txt`.
+- **Unsigned, but open source.** Lilt is free and open source under the MIT License, but there is no paid code-signing certificate, so Windows SmartScreen may say *"Windows protected your PC"* — choose **More info → Run anyway**. That warning is about trust in a new unsigned download, not about permissions: Lilt runs as a normal user and never asks for administrator rights. You can check the download first: in PowerShell run `Get-FileHash .\Lilt.exe -Algorithm SHA256` and compare it with `SHA256SUMS.txt`.
 - **A proper Windows desktop app.** Double-click `Lilt.exe` and a **Lilt window opens with its own icon and taskbar entry** — no command prompt, no browser tab. The dashboard is shown inside the Microsoft Edge WebView2 Runtime that comes with Windows 10/11 (nothing Chromium-sized is bundled). **Closing the window hides Lilt to the system tray**: left-click the tray icon to reopen Lilt, or right-click for the current song, direct **Play/Pause**, **Next track** and **Previous track** items, **Pause/Resume Discord presence**, **Compact mini-player**, **Track-change notifications**, **Reconnect Discord**, **Open in browser**, **Start with Windows**, **Check for updates...** and **Quit Lilt**. If the WebView2 Runtime is missing, Lilt falls back to opening the dashboard in your default browser from the tray. To upgrade, use **Settings -> Updates** (Lilt checks GitHub Releases, downloads the new `Lilt.exe`, verifies it and restarts on it) or replace `Lilt.exe` yourself; your settings, listening statistics and new appearance options are kept.
 
 **Updates happen inside the app.** Lilt checks GitHub Releases on launch and every few hours; when a newer version exists an **Update** pill and a tray notification appear. Open **Settings → Updates**, press **Download update** and then **Restart & update**: Lilt verifies the download against the release's `SHA256SUMS.txt`, closes cleanly, swaps `Lilt.exe` and reopens on the new version. Your settings, Discord Application ID, statistics and backups are kept. Replacing `Lilt.exe` by hand still works too.
@@ -113,6 +114,8 @@ Everything is saved in `%APPDATA%\Lilt\config.json` (with a safety copy in `Docu
 
 ## Version history
 
+Lilt is released under the [MIT License](LICENSE) — free to use, modify and share.
+
 - **2.4.3** - Mini-player and notification polish: previous / play-pause / next are centred under the song details (34 px play/pause circle between 26 px skip buttons), the progress bar now spans the full text column with elapsed time on the left and total time on the right and fills to the exact played point, the card is a little taller (384×140) with more space under the bar and time text, and the odd light outline around the rounded corners is gone (Windows 11 rounds the window itself). Track-change notifications are redesigned at 368×96 with a 72 px cover, larger title, the same accent wash and a rounded accent line. Also includes a source cleanup (unused code removed, lookup caching shared, backend restart loop now stops after five failures) and a Windows CI check workflow.
 - **2.4.2** - Mini-player spacing fix: the play/pause button is now a 34 px circle (was 40 px) placed cleanly below the artist line instead of slightly overlapping it, with 26 px previous/next buttons and matching hit areas. Same 92.7 MB exe and the same tray/dashboard/helper targets.
 - **2.4.1** - Mini-player polish: the mini-player and track-change notifications now follow the accent colour chosen in **Customize -> Appearance** (Coral, Violet, Mint, Amber or Sky) and recolour live when you change it. The mini-player has a roomier redesigned 376×120 layout: a larger 96px cover with soft shadow, a clear accent-dot eyebrow, bigger title and artist, a larger play/pause circle and transport buttons with redrawn icons, elapsed/total time beside the controls, and the progress bar aligned under the text column with an accent gradient. The card now always opens fully inside the screen's working area. Same size (about 93 MB) and the same tray/dashboard RAM and CPU targets as 2.4.0, with the helper staying in the same 30-34.5 MB working-set range.
@@ -169,7 +172,7 @@ The dashboard listens on `127.0.0.1` only and rejects requests from other websit
 | An update check says it couldn't reach GitHub | Check your internet connection and press **Try again**. GitHub can rate-limit anonymous checks, so wait a few minutes or install the release from the releases page manually. Downloading or installing never touches your settings or statistics. |
 | The update downloaded but didn't install | The Updates card shows the reason and keeps the verified file ready. Press **Restart & update** again. If `Lilt.exe` sits in a read-only folder, move it somewhere you can write (for example your Desktop) and try again. |
 | A tray notification says the background service restarted | Lilt restarts its background service automatically after an unexpected exit (up to five attempts) and keeps your settings and statistics. If it keeps stopping, open Lilt from the tray and check **Logs -> Recent log activity**. |
-| Windows shows a SmartScreen warning | Lilt is unsigned freeware, so Windows doesn't recognise the download yet. Choose **More info → Run anyway**; no administrator rights are needed or requested. |
+| Windows shows a SmartScreen warning | Lilt is unsigned, so Windows doesn't recognise the download yet. Choose **More info → Run anyway**; no administrator rights are needed or requested. |
 | Discord pill says **Open Discord** | Start the Discord **desktop** app and sign in, then press **Reconnect Discord**. The browser version of Discord can't show Rich Presence. |
 | Discord says **Connected** but nothing appears | Turn on activity sharing in Discord, turn off Spotify's own status, and press **Test Discord status**. |
 | Spotify pill says **Open Spotify** | Open the Spotify desktop app on this PC and play a song. Playback from another device or the web player isn't visible. |
@@ -196,9 +199,10 @@ Learn more about [Discord Rich Presence](https://discord.com/developers/docs/ric
 
 ## About this repository
 
-**Lilt is freeware, not open source.** You can download and use the app for free, but the source code is kept private; this repository holds the documentation, licence, screenshots and releases. Please don't redistribute or modify the app except as allowed in the [LICENSE](LICENSE).
+**Lilt is free and open source under the [MIT License](LICENSE).** You can use, copy, modify, merge, publish, distribute, sublicense and/or sell it, including commercially, as long as the copyright and permission notice are kept. The source code lives at [ady-exe/lilt-source](https://github.com/ady-exe/lilt-source); this repository holds the documentation, screenshots and release downloads.
 
 - **Setup help** — [guide.md](guide.md) covers every step from download to your first lyric.
+- **Source code** — [ady-exe/lilt-source](https://github.com/ady-exe/lilt-source): TypeScript/Node backend, C# Windows host and native media helper, tests, packaging and benchmark scripts. MIT licensed and open to contributions.
 - **Built with** TypeScript, Node.js, the .NET Framework Windows host, a small native C# Windows media helper, the Microsoft Edge WebView2 Runtime, GitHub Releases (for in-app updates), [LRCLIB](https://lrclib.net), BiniLink and Discord's local Rich Presence IPC. WebView2 SDK components are covered by [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt). Lilt is not affiliated with Spotify, Discord, Microsoft, Apple, Deezer or BiniLink; all trademarks belong to their owners.
 - **Found a problem?** [Open an issue](https://github.com/ady-exe/lilt/issues) and mention your Windows version, what you were playing and what the dashboard showed.
 
@@ -206,20 +210,16 @@ Learn more about [Discord Rich Presence](https://discord.com/developers/docs/ric
 
 ## Important
 
-Lilt's application logic code is 80-85% human-written. AI assistance was used for the documentation, error correction, visual assets and parts of the dashboard styling.
+Lilt's application code is **human-written**, with AI used as an assistant for review, error correction, clarification, refactoring suggestions, tests and documentation. Every AI-assisted change was reviewed and tested against the real app by the author.
 
-- **Application code** — majority written by hand: Windows media-session playback, seeking, lyric matching, Discord Rich Presence, dashboard behaviour and the local server.
+- **Application code** — written by the author: Windows media-session playback, seeking, lyric matching, Discord Rich Presence, dashboard behaviour, the desktop host, native media helper and local server. AI tools helped review the code, spot and correct errors, clarify tricky parts and suggest small refactors and tests.
 - **Documentation** — `README.md` and `guide.md` were drafted and edited with AI assistance, then reviewed and checked against how Lilt behaves.
 - **Artwork and illustrations** — the app icon and all media (images and videos) in `docs/` (such as the Discord preview) were created with AI tools. The dashboard and guide screenshots are captures of the real Lilt interface. Media referencing apps we do not own may not be 100% accurate, but do enough to express the idea clearly.
 - **Styling** — parts of the dashboard CSS (served at `http://127.0.0.1:43820`) were written with AI assistance.
-
-The main AI tools used were DeepSeek 4.1 Flash and Gemini 4 Argon via OpenCode. 
-I used AI for the non-coding aspects of the project due to lack of experience in those fields (editing etc), and just not being bothered to write out the README.md/guide.md
-If anything made/assisted with AI tools is changed to have been made by myself or another person, I will update this to be as transparent as possible. 
-
+- **AI tools used** — DeepSeek 4.1 Flash and Gemini 4 Argon via OpenCode for documentation, visual assets, code review, error correction and clarification.
 
 This disclosure is also in [important.md](important.md).
 
 ---
 
-<p align="center"><sub>Lilt — the lyric you're hearing, on your Discord status. © 2026 ady. All rights reserved.</sub></p>
+<p align="center"><sub>Lilt — the lyric you're hearing, on your Discord status. © 2026 ady. MIT License.</sub></p>

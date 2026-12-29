@@ -1,12 +1,9 @@
-## Important
+# Important
 
-Lilt's application logic code is 80-85% human-written. AI assistance was used for the documentation, error correction, visual assets and parts of the dashboard styling.
+Lilt's application code is **human-written**, with AI used as an assistant for review, error correction, clarification, refactoring suggestions, tests and documentation. Every AI-assisted change was reviewed and tested against the real app by the author.
 
-- **Application code** — majority written by hand: Windows media-session playback, seeking, lyric matching, Discord Rich Presence, dashboard behaviour and the local server.
+- **Application code** — written by the author: Windows media-session playback, seeking, lyric matching, Discord Rich Presence, dashboard behaviour, the desktop host, native media helper and local server. AI tools helped review the code, spot and correct errors, clarify tricky parts and suggest small refactors and tests.
 - **Documentation** — `README.md` and `guide.md` were drafted and edited with AI assistance, then reviewed and checked against how Lilt behaves.
 - **Artwork and illustrations** — the app icon and all media (images and videos) in `docs/` (such as the Discord preview) were created with AI tools. The dashboard and guide screenshots are captures of the real Lilt interface. Media referencing apps we do not own may not be 100% accurate, but do enough to express the idea clearly.
 - **Styling** — parts of the dashboard CSS (served at `http://127.0.0.1:43820`) were written with AI assistance.
-
-The main AI tools used were DeepSeek 4.1 Flash and Gemini 4 Argon via OpenCode. 
-I used AI for the non-coding aspects of the project due to lack of experience in those fields (editing etc), and just not being bothered to write out the README.md/guide.md
-If anything made/assisted with AI tools is changed to have been made by myself or another person, I will update this to be as transparent as possible. 
+- **AI tools used** — DeepSeek 4.1 Flash and Gemini 4 Argon via OpenCode for documentation, visual assets, code review, error correction and clarification.

@@ -244,7 +244,7 @@ The **mini-player** is a small always-on-top card in the corner of the screen wi
 
 **Is Lilt free?**
 
-Yes. Lilt is free to download and use. It is freeware, not open source: the source code is kept private. See the [LICENSE](LICENSE).
+Yes. Lilt is free and open source under the [MIT License](LICENSE). You can use, modify and share it, including in commercial projects, as long as the copyright and licence notice are kept. The source code is at <https://github.com/ady-exe/lilt-source>. The application code is human-written, with AI assistance for review, error correction, clarification and testing, plus documentation and visual assets.
 
 **Does Lilt need administrator rights?**
 
