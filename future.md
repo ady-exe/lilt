@@ -1,15 +1,16 @@
 # What's coming next?
 
-Lilt 2.1.0 is out now, with a sleeker dashboard inside the native Windows app. The title bar is dark and matched to the window, the tabs have icons and a gradient pill that slides between them, the tab bar stays pinned while scrolling, Customize keeps Connections and a Good to know card in view beside Preferences, and the charts, cards, scrollbars and transitions have been tidied up.
+Lilt 2.2.0 is out now. It adds playback controls on Now playing and in the tray, a Settings tab with Connections, Updates, Desktop app controls and Troubleshooting, first-launch setup, in-app updates (check GitHub Releases, download and verify `Lilt.exe`, swap it in and restart with your data kept), automatic backend restart, and safety copies for settings and statistics in `Documents\Lilt Backups`. The window's WebView2 processes now exit when Lilt is hidden in the tray, and a small native `LiltMedia.exe` helper replaces the PowerShell polling loop.
 
-It keeps everything from 2.0.0: one `Lilt.exe` with its own window, taskbar icon and system tray, no console window, no browser tab and no administrator rights. Closing the window hides Lilt to the tray, where the menu can reopen it, pause/resume Discord presence, reconnect Discord, open the dashboard in your browser, turn on Start with Windows, or quit cleanly. The window uses the Microsoft Edge WebView2 Runtime already on Windows instead of bundling Electron. It also keeps everything from 1.6.0 and earlier: the four-tab dashboard, optional local listening statistics in `statistics.db`, live diagnostics, scoped resets, separate activity card layout and member-list status text with a live preview, clickable preview buttons, standalone instrumental text, the always-present **View in GitHub** button, full-length lyrics and calmer Discord updates.
+It keeps everything from earlier releases: the native Windows app with its own window, taskbar icon and tray icon, no console, no browser tab and no administrator rights; closing or minimizing to the tray; the tabbed dashboard, local statistics, live diagnostics and scoped resets; card layout and member-list status choices with a live preview; clickable preview buttons, full-length lyrics and synced scrubbing; and the free-Spotify local playback setup.
 
 Still on the wishlist:
 
-- Windows niceties: remember window size/position, optional notification preferences, and other small desktop touches
+- Open-window memory: a visible WebView2 window still runs Edge's own browser/renderer processes (roughly 520–580 MB working set all-in, about 440–460 MB private). The tray-only state is much lighter (about 180 MB working set, 130 MB private including the .NET host, Node backend and native media helper). Getting a visible window down to the 120 MB target would mean replacing WebView2 with a fully native dashboard; that is a much bigger rewrite than 2.2.0's polish and controls.
+- Windows niceties: remember window size/position on screen, optional notification preferences, and other small desktop touches
 - macOS support
 - Linux support
-- More Discord RPC styling options (custom card and member-list choices shipped in 1.4.4; statistics and diagnostics in 1.5.0; the tabbed dashboard in 1.6.0; the native desktop app in 2.0.0; the visual refresh in 2.1.0)
+- More Discord RPC styling options (statistics and diagnostics in 1.5.0; the tabbed dashboard in 1.6.0; the native desktop app in 2.0.0; the visual refresh in 2.1.0; playback controls, Settings, in-app updates and data safety in 2.2.0)
 - Anything else you'd like to see
 
 If you have any suggestions, please reach out or open an issue — I'm in love with this project and have already received a bunch of feedback!
