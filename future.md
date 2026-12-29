@@ -1,10 +1,11 @@
 # What's coming next?
 
-Lilt 2.4.2 is out now. It is a small mini-player spacing fix on top of 2.4.1:
+Lilt 2.4.3 is out now. It polishes the mini-player and track notifications:
 
-- **Smaller play/pause button** - the play/pause circle is now 34 px (was 40 px) and sits below the artist line with a clear gap instead of touching the artist name. Previous/next are 26 px with matching hit areas.
-- **Matches your theme** - the mini-player and track-change notifications use the accent colour chosen in **Customize -> Appearance** (Coral, Violet, Mint, Amber or Sky) for the card wash, eyebrow, play button, progress line and notification accent, and recolour live when you change it.
-- **Cleaner layout** - a roomier 376×120 card with a 96×96 cover and soft shadow, a clear accent-dot eyebrow, larger title and artist, centred transport icons, elapsed/total time beside the controls, a proper close hover target, and the progress bar aligned under the text column with an accent gradient. The card always opens fully inside the working area.
+- **Centred controls and a full-width progress bar** - previous, play/pause and next are centred under the song details; elapsed and total time sit at either end of a progress bar that spans the text column and fills to the exact played point.
+- **More breathing room** - the card is 384×140 with extra space between the bar/time row and the bottom edge, and the thin outline around the rounded corners is gone (Windows 11 rounds the window itself).
+- **Better track-change notification** - 368×96 with a 72 px cover, larger title and artist, the same accent wash and a rounded accent line.
+- **Still theme-matched** - the mini-player and notification use the accent colour chosen in **Customize -> Appearance** (Coral, Violet, Mint, Amber or Sky) and recolour live when you change it.
 
 The 2.4.x line as a whole adds the tray-first quality-of-life features:
 
@@ -15,12 +16,12 @@ The 2.4.x line as a whole adds the tray-first quality-of-life features:
 - **Appearance options** - five accent colours (Coral default, Violet, Mint, Amber, Sky), Comfortable or Compact density, an **Animate artwork** switch for a gentle cover float while music plays, and **Reduce motion**. Sensible coral/comfortable defaults are kept.
 - **Track-change notifications** - an optional native bottom-right notification with artwork, title and artist whenever a new song starts. It never takes focus, closes itself after about six seconds and opens Lilt when clicked.
 
-`Lilt.exe` stays under 100 MB (about 93 MB) and the RAM/CPU targets still hold with the new options off (measured on 2.4.2):
+`Lilt.exe` stays under 100 MB (about 93 MB) and the RAM/CPU targets still hold with the new options off (measured on 2.4.3):
 
-- **Dashboard open:** 107.1 MB private working set (189.2 MB private, 409.9 MB working set, 3.37% of one CPU core) - under the 120 MB target.
-- **Tray after 3 minutes:** 50.9 MB private working set (under 55 MB), 0.72% of one core (under 1%) - under the 55 MB and 1% targets.
-- **Tray fresh:** 42.5 MB private working set, 0.33% of one core.
-- **Media helper:** 29.7–33.2 MB working set / 15–19 MB private across all states (maintained).
+- **Dashboard open:** 105.4 MB private working set (186.9 MB private, 487.7 MB working set, 3.03% of one CPU core) - under the 120 MB target.
+- **Tray after 3 minutes:** 46.7 MB private working set (under 55 MB), 0.84% of one core (under 1%).
+- **Tray fresh:** 42.3 MB private working set, 0.49% of one core.
+- **Media helper:** 29.3–30.7 MB working set / 15–17 MB private across all states (maintained).
 
 All new options are off by default and created lazily only when used, so a tray-only Lilt does not pay for them. With the mini-player visible the host process stayed around 34–35 MB private in testing. The Node backend runs with an 80 MB V8 old-space cap so its heap stays flat in long tray sessions. The dashboard still uses one software-rendered WebView2 process (`--single-process --disable-gpu`, SmartScreen enabled) and no blur/backdrop layers; the artwork float is a single transform animation that **Reduce motion** disables.
 
@@ -33,7 +34,7 @@ Still on the wishlist:
 - Windows niceties: remember the main window's size and position, remember where the mini-player was dragged, more shortcut choices (for example single-modifier combos with a warning), and other small desktop touches.
 - macOS support
 - Linux support
-- More Discord RPC styling options (statistics and diagnostics in 1.5.0; the tabbed dashboard in 1.6.0; the native desktop app in 2.0.0; the visual refresh in 2.1.0; playback controls, Settings, in-app updates and data safety in 2.2.0; security/updater/memory fixes in 2.2.1; tour and memory/CPU targets in 2.3.0; mini-player, tray controls, shortcuts, notifications, recently played artwork and appearance options in 2.4.0; accent-matched, redesigned mini-player in 2.4.1; smaller play/pause button spacing fix in 2.4.2)
+- More Discord RPC styling options (statistics and diagnostics in 1.5.0; the tabbed dashboard in 1.6.0; the native desktop app in 2.0.0; the visual refresh in 2.1.0; playback controls, Settings, in-app updates and data safety in 2.2.0; security/updater/memory fixes in 2.2.1; tour and memory/CPU targets in 2.3.0; mini-player, tray controls, shortcuts, notifications, recently played artwork and appearance options in 2.4.0; accent-matched, redesigned mini-player in 2.4.1; smaller play/pause button spacing fix in 2.4.2; layout, progress bar and notification polish in 2.4.3)
 - Anything else you'd like to see
 
 If you have any suggestions, please reach out or open an issue — I'm in love with this project and have already received a bunch of feedback!
