@@ -32,9 +32,10 @@ You need:
 - A **Windows 10 or 11 PC (64-bit)**.
 - The **Discord desktop app**, open and signed in on this PC. The browser version of Discord cannot show Lilt.
 - The **Spotify desktop app** on this PC, signed in with a **free or Premium** account and playing music in that app. Playback from another device or the web player is not visible.
+- The **Microsoft Edge WebView2 Runtime**, which already comes with Windows 10 and 11 (Lilt's own window uses it; if it is missing, Lilt falls back to your default browser).
 - A web browser for signing in to the Discord Developer Portal.
 
-Lilt reads playback from Windows' own media controls. There is **no Spotify login, no Spotify Developer app, no Client ID and no Spotify password**:
+**No administrator rights are needed.** Lilt runs as your normal user account, so Windows never shows a UAC prompt for it. Lilt reads playback from Windows' own media controls. There is **no Spotify login, no Spotify Developer app, no Client ID and no Spotify password**:
 
 | What you need | Where it comes from | Where it goes |
 | --- | --- | --- |
@@ -52,9 +53,13 @@ The Application ID is not a password. Lilt ships without any shared IDs, so this
    ```
 
    The result should match `SHA256SUMS.txt` from the same release.
-3. Double-click **Lilt.exe**. Lilt isn't code-signed, so Windows SmartScreen may say *"Windows protected your PC"*. Choose **More info → Run anyway**.
-4. A small **console window** opens. Leave it open — closing it stops Lilt. You can minimise it. A browser also opens the **Lilt dashboard** at <http://127.0.0.1:43820>; if it doesn't, type that address into your browser.
+3. Double-click **Lilt.exe**. Lilt isn't code-signed, so Windows SmartScreen may say *"Windows protected your PC"*. Choose **More info → Run anyway** — Lilt runs as a normal user and won't ask for administrator rights.
+4. A **Lilt window** opens with the Lilt icon in its title bar and taskbar, and a Lilt icon appears in the system tray (click the `^` arrow if Windows hides new tray icons). There is **no console window**. Closing the window with its **X** hides Lilt to the tray so your lyric keeps updating; right-click the tray icon to reopen it or choose **Quit Lilt**.
 5. At first the pills in the top-right say **Spotify · Open Spotify** and **Discord · Not set up**. That's expected.
+
+   Right-clicking the tray icon gives you: **Open Lilt**, **Pause Discord presence** (temporarily clears your Discord activity until you choose **Resume Discord presence**), **Reconnect Discord**, **Open in browser**, **Start with Windows**, and **Quit Lilt**.
+
+> **If the dashboard opens in your browser instead of the Lilt window**, the Microsoft Edge WebView2 Runtime isn't installed or couldn't start. Lilt falls back to your default browser from the tray and shows a message; install the WebView2 Runtime from <https://developer.microsoft.com/microsoft-edge/webview2/> to get the built-in window. Everything else still works in the browser.
 
 ![The Lilt dashboard](docs/dashboard.png)
 
@@ -67,7 +72,7 @@ The dashboard is split into four tabs:
 
 Click a tab to switch, or use the left/right arrow keys (**Home** and **End** jump to the first and last tab). The open tab is kept in the address — for example <http://127.0.0.1:43820/#statistics> opens Statistics directly — so reloading keeps you where you were.
 
-> If Lilt is already running, launching `Lilt.exe` again just opens the existing dashboard. If another program uses port 43820, see [Everyday use](#everyday-use).
+> If Lilt is already running, launching `Lilt.exe` again just brings its window to the front. If another program uses port 43820, the desktop app picks the next free port for you — see [Everyday use](#everyday-use).
 
 ## Step 2: Create your Discord application
 
@@ -157,27 +162,31 @@ The **Record listening statistics** switch at the top of the **Statistics** tab 
 
 ![The Logs tab: live diagnostics next to Local data and its reset buttons](docs/guide-logs.png)
 
-- **Starting Lilt:** double-click `Lilt.exe`. The dashboard opens automatically; keep the console open (minimised is fine) and keep both the Discord and Spotify desktop apps running. **Ctrl+C** in the console or closing the window stops Lilt and removes your Discord activity.
-- **Start with Windows (optional):** press `Win+R`, type `shell:startup` and press Enter. In the folder that opens, right-click → **New → Shortcut**, browse to `Lilt.exe`, and finish the wizard. Lilt starts when you sign in and opens the dashboard (add `--no-open` to the shortcut's *Target* if you'd rather it didn't).
-- **Start without opening the browser:** run `Lilt.exe --no-open` and open the dashboard address yourself.
-- **Another port:** if port 43820 is taken by another program, start Lilt on a different port. Lilt checks who owns the port first: if Lilt itself is already running it just opens the dashboard, but if another program is using the port it reports this in the console and closes. In PowerShell:
+- **Starting Lilt:** double-click `Lilt.exe`. The Lilt window opens and the tray icon appears; keep both the Discord and Spotify desktop apps running. Closing the window hides Lilt in the tray. To stop Lilt completely, right-click the tray icon and choose **Quit Lilt** (or run `Lilt.exe --quit`): it flushes statistics, removes your Discord activity and closes cleanly. There is no console window to keep open or close by accident.
+- **Start with Windows (optional):** right-click the tray icon and choose **Start with Windows** (tick mark = on). Lilt then starts hidden in the tray when you sign in, with no window or console in the way; choose it again to turn it off. The entry points at wherever `Lilt.exe` is now, so move the exe before enabling it.
+- **Start hidden in the tray:** run `Lilt.exe --tray` (or `Lilt.exe --no-open`) and open Lilt from the tray icon when you want it.
+- **Use the dashboard in your browser:** choose **Open in browser** from the tray icon, or run `Lilt.exe --browser` to open your default browser straight away. The browser dashboard is at <http://127.0.0.1:43820> (or whichever port Lilt chose — see below) and keeps the tabs and `#statistics`-style links.
+- **Another port:** if port 43820 is taken by another program, the desktop app automatically uses the next free port (43821, 43822…) and opens its window there, so normally you don't need to do anything. To force a particular port, set `LILT_PORT` before starting Lilt (if that port is busy, Lilt shows an error dialog naming it). In PowerShell:
 
   ```powershell
   $env:LILT_PORT = "43920"; .\Lilt.exe
   ```
 
-  Then open <http://127.0.0.1:43920>. In Command Prompt use `set LILT_PORT=43920 && Lilt.exe`.
+  Then the dashboard is at <http://127.0.0.1:43920>, and **Open in browser** uses that address. In Command Prompt use `set LILT_PORT=43920 && Lilt.exe`.
 - **Checking that everything works:** open the **Logs** tab. Its **Diagnostics** card shows a live check for each part of Lilt — whether Spotify playback is detected, whether lyrics were found, whether Discord is connected, whether your last status update reached Discord (or is waiting for a rate-limit slot) and whether statistics are being recorded. A green dot is healthy, amber is usually a normal wait and red points at the problem. Open **Recent log activity** to read the newest log lines without opening the file.
-- **Where Lilt keeps things:** `%APPDATA%\Lilt` holds `config.json` (your Discord Application ID and preferences), `statistics.db` (optional listening statistics), `lilt.log` (a local plain-text log that helps if something goes wrong) and `data-version.json` (a small marker recording the data format). `lilt.log` rotates to `lilt.log.old` at 512 KB and records the artist, title and lookup results while music plays, so it can show what you listened to recently. Nothing in this folder is uploaded.
-- **Listening statistics:** the **Statistics** tab totals your plays and listening time on this PC, with top artists and songs, a seven-day chart and recent history. Plays are written to `statistics.db` as you listen (and any song in progress is saved when you stop Lilt), so they survive closing Lilt and replacing `Lilt.exe` for an update. Switch **Record listening statistics** off if you'd rather not keep them; the card still shows what was already saved.
-- **Clearing your local data:** on the **Logs** tab under **Local data**, **Clear statistics** deletes saved plays but keeps your settings and logs, **Clear logs** empties the log but keeps your settings and statistics, and **Reset everything** returns every setting to its default and deletes plays and logs for a completely fresh start. Each asks for a second click to confirm. You can also delete files in `%APPDATA%\Lilt` yourself while Lilt is stopped.
-- **Upgrading:** replace `Lilt.exe` with the new release. Your settings, Discord Application ID and listening statistics are kept.
+- **Where Lilt keeps things:** `%APPDATA%\Lilt` holds `config.json` (your Discord Application ID and preferences), `statistics.db` (optional listening statistics), `lilt.log` (the background service's plain-text log), `host.log` (a small log for the Lilt window and tray icon) and `data-version.json` (a small marker recording the data format). `lilt.log` rotates to `lilt.log.old` at 512 KB and records the artist, title and lookup results while music plays, so it can show what you listened to recently. `%LOCALAPPDATA%\Lilt` is only a disposable app cache — the runtime files Lilt unpacks from itself on first run and its WebView2 profile; old versions are cleaned up automatically. Nothing in either folder is uploaded.
+- **Listening statistics:** the **Statistics** tab totals your plays and listening time on this PC, with top artists and songs, a seven-day chart and recent history. Plays are written to `statistics.db` as you listen (and any song in progress is saved when you quit Lilt), so they survive quitting Lilt and replacing `Lilt.exe` for an update. Switch **Record listening statistics** off if you'd rather not keep them; the card still shows what was already saved.
+- **Clearing your local data:** on the **Logs** tab under **Local data**, **Clear statistics** deletes saved plays but keeps your settings and logs, **Clear logs** empties both logs but keeps your settings and statistics, and **Reset everything** returns every setting to its default and deletes plays and logs for a completely fresh start. Each asks for a second click to confirm. You can also delete files in `%APPDATA%\Lilt` yourself while Lilt is stopped; deleting the `%LOCALAPPDATA%\Lilt` app cache is always safe.
+- **Upgrading:** choose **Quit Lilt** from the tray, replace `Lilt.exe` with the new release, and start it again. Your settings, Discord Application ID and listening statistics are kept.
 
 ## Troubleshooting
 
 | What you see | What to do |
 | --- | --- |
-| Browser doesn't open after starting Lilt | Open <http://127.0.0.1:43820> yourself. If an existing Lilt is already running, launching it again just opens its dashboard. |
+| No Lilt window appears | Look for the Lilt icon in the system tray (click the `^` arrow if Windows hides new icons) and choose **Open Lilt**. Launching `Lilt.exe` again also brings the running window to the front. If nothing is running, start `Lilt.exe`; if it still won't start, check `%APPDATA%\Lilt\host.log`. |
+| The dashboard opened in my browser instead of the Lilt window | The Microsoft Edge WebView2 Runtime isn't installed or couldn't start, so Lilt opened your default browser from the tray instead. Install the WebView2 Runtime from <https://developer.microsoft.com/microsoft-edge/webview2/> to get the built-in window; the tray menu keeps working either way. |
+| No tray icon appears | Make sure Lilt is still running (Task Manager shows `Lilt.exe` and a `LiltBackend.exe` child). Windows may hide new icons under the `^` arrow; you can drag the Lilt icon onto the taskbar. If it's missing entirely, check `%APPDATA%\Lilt\host.log`. |
+| Closing the window didn't stop Lilt | That's expected: the X hides Lilt to the tray so your lyric keeps updating. Right-click the tray icon and choose **Quit Lilt** (or run `Lilt.exe --quit`) to stop it cleanly. |
 | Discord pill says **Open Discord** | Start the Discord **desktop** app and sign in, wait for it to load, then press **Reconnect Discord**. The browser version of Discord doesn't work. |
 | Discord pill says **Problem** | The Application ID was rejected. Re-copy the **Application ID** (not the Public Key) from the Discord Developer Portal, paste it and press **Save changes**. |
 | Discord says **Connected**, but nothing appears | Turn on activity sharing in Discord (Step 3), turn off Spotify's own status, press **Test Discord status**, and check your profile by clicking your avatar. |
@@ -191,18 +200,27 @@ The **Record listening statistics** switch at the top of the **Statistics** tab 
 | Lyrics are consistently early or late | Set a **Lyric delay** in Preferences (positive = later, negative = earlier) and save. |
 | Seeking shows a message and doesn't move | Spotify refused or the current item doesn't allow moving its position. Playback is left where it was; try again on a regular track. |
 | Status disappears when Spotify is paused, closed or playing an ad | Check **Show while paused** for pauses. Closing Spotify and ads deliberately clear the activity until music resumes. |
-| Port 43820 is already in use | If an existing Lilt is running, Lilt just opens its dashboard. If another program owns the port, Lilt reports the problem in the console and closes; start it on another port (see [Everyday use](#everyday-use)). |
-| Windows warns about the app when downloading or starting it | Lilt isn't code-signed, so SmartScreen may warn. Check the SHA-256 hash if you like, then choose **More info → Run anyway**. |
+| Port 43820 is already in use | The desktop app normally picks the next free port automatically and still opens its window. If you forced `LILT_PORT` to a busy port, close the other program or choose a different port (see [Everyday use](#everyday-use)). |
+| A second Lilt window doesn't open | Only one Lilt runs at a time: launching `Lilt.exe` again brings the existing window to the front. Use **Open Lilt** from the tray icon. |
+| Windows warns about the app when downloading or starting it | Lilt isn't code-signed, so SmartScreen may warn. Check the SHA-256 hash if you like, then choose **More info → Run anyway**. You do not need administrator rights; the warning is about an unknown unsigned download, not permissions. |
 | Not sure whether Lilt is working | Open the **Logs** tab and check the **Diagnostics** card. It shows a live row for Spotify playback, lyrics, Discord, your last status update and statistics, and **Recent log activity** lists the newest log lines. The Discord status row says **Rate-limited** with a countdown while an update waits for Discord's next free slot. |
 | A song didn't count in my statistics | Songs count after five seconds of playback while **Record listening statistics** is on. Pauses and quick skips don't count, and paused time isn't listening time. The Statistics row in Diagnostics confirms whether recording is on. |
 | I want to clear my listening history | On the **Logs** tab under **Local data**, press **Clear statistics** (keeps settings and logs) or **Reset everything** (fresh start). You can also delete `%APPDATA%\Lilt\statistics.db` while Lilt is stopped. |
-| Still stuck | Open **Logs → Recent log activity**, or open `%APPDATA%\Lilt\lilt.log` — it's plain text and usually says what went wrong. Include the relevant lines when [opening an issue](https://github.com/ady-exe/lilt/issues). |
+| Still stuck | Open **Logs → Recent log activity**, or open `%APPDATA%\Lilt\lilt.log` and `%APPDATA%\Lilt\host.log` — they're plain text and usually say what went wrong. Include the relevant lines when [opening an issue](https://github.com/ady-exe/lilt/issues). |
 
 ## Questions and answers
 
 **Is Lilt free?**
 
 Yes. Lilt is free to download and use. It is freeware, not open source: the source code is kept private. See the [LICENSE](LICENSE).
+
+**Does Lilt need administrator rights?**
+
+No. Lilt runs as your normal Windows user and its manifest asks for `asInvoker`, so Windows shows no UAC prompt. Its own window and tray icon, reading Spotify's playback through Windows' media session, talking to Discord, storing settings in `%APPDATA%\Lilt` and adding itself to your per-user Start with Windows list all work without elevation. You don't need to "Run as administrator" — and doing so isn't recommended. If Windows SmartScreen warns when you first run the download, that's because Lilt isn't code-signed, not because it needs admin rights: choose **More info → Run anyway**.
+
+**Do I need a browser or console window open?**
+
+No. Lilt opens its own window with its own taskbar and tray icons, and closing that window leaves it running quietly in the tray. The window uses the Microsoft Edge WebView2 Runtime already included with Windows 10/11, so Lilt doesn't bundle a browser engine and remains light. If you want the browser dashboard, choose **Open in browser** from the tray icon or run `Lilt.exe --browser`.
 
 **Do I need Spotify Premium?**
 
@@ -226,7 +244,7 @@ Optionally, and only on this PC. The **Statistics** tab can count your plays, li
 
 **How do I clear statistics, logs or everything?**
 
-On the **Logs** tab under **Local data**: **Clear statistics** deletes saved plays but keeps your settings and logs; **Clear logs** empties `lilt.log` but keeps your settings and statistics; **Reset everything** returns every setting to its default and deletes plays and logs. Each asks for a second click. You can also delete the files in `%APPDATA%\Lilt` while Lilt is stopped.
+On the **Logs** tab under **Local data**: **Clear statistics** deletes saved plays but keeps your settings and logs; **Clear logs** empties `lilt.log` and `host.log` but keeps your settings and statistics; **Reset everything** returns every setting to its default and deletes plays and logs. Each asks for a second click. You can also delete the files in `%APPDATA%\Lilt` while Lilt is stopped. `%LOCALAPPDATA%\Lilt` is only an app cache and is always safe to delete while Lilt is stopped.
 
 **Why can't I see my status on Discord?**
 
@@ -246,15 +264,15 @@ Ads clear your activity and the music brings it back. Local files appear like an
 
 **How do I upgrade from an older version?**
 
-Replace `Lilt.exe`. Your Discord Application ID, preferences and listening statistics are kept. Version 1.6.0 splits the dashboard into four tabs — **Now playing**, **Customize**, **Statistics** and **Logs** — so each part has room to breathe: Connections and Preferences are under Customize, listening counts under Statistics, and live diagnostics, recent log lines and Local data under Logs. Links like `#statistics` open a tab directly, a reload keeps the tab you were on, and the left/right arrow keys (plus Home and End) move between tabs. Version 1.5.0 adds optional local **Listening statistics** (plays, listening time, top artists and songs, a seven-day chart and recent history saved in `statistics.db`) and a live **Diagnostics** card to the dashboard, showing whether Spotify, lyrics, Discord and your last status update are working, with recent log lines and **Clear statistics**, **Clear logs** and **Reset everything** controls. Statistics start counting straight away and can be switched off at any time. Version 1.4.4 splits the old presets into two independent choices: **Activity card layout** (Lyric first or Song first) sets which line sits on top of the card, and **Member-list status text** (Song, Lyric or App name) sets what appears after *"Listening to…"* in server and DM member lists. Any combination works, the preview updates as soon as either choice changes, and existing choices upgrade to the same card they had before (Song stays song-first; Lyric and App name stay lyric-first). It keeps 1.4.3's clickable buttons in the dashboard preview and the note that Discord only shows activity buttons to other people, not on your own profile. It also keeps 1.4.2's standalone instrumental text and always-present **View in GitHub** button, everything from 1.4.1 — full lyrics up to Discord's 128-character field limit, no album hover text and safer busy-port handling — and from 1.4.0: a live Discord status preview, clickable links on both card lines, fixed card lines that never swap, updates spaced at least four seconds apart, actual Spotify track pages from the button and links, and artwork-only updates that never delay lyrics; older `details`/`state`/`name` configs are migrated automatically. It keeps the free-Spotify, no-login setup from 1.1.0, automatic fast-lyric grouping from 1.2.0, improved cover-art lookup from 1.2.2 and dashboard seeking from 1.3.0. Coming from 1.0.0, Lilt ignores the old Spotify Client ID and automatically deletes the old Spotify sign-in file (`secrets.json`).
+Quit Lilt from the tray, replace `Lilt.exe` and start it again. Your Discord Application ID, preferences and listening statistics are kept. Version 2.0.0 turns Lilt into a native Windows desktop app: the single `Lilt.exe` opens its own window with the Lilt icon and taskbar entry (no console window, no browser tab), closing the window hides it to the system tray, and the tray menu offers **Open Lilt**, **Pause/Resume Discord presence**, **Reconnect Discord**, **Open in browser**, **Start with Windows** and **Quit Lilt**. Quit stops the hidden background service cleanly, and if the window disappears the service follows it. There are no administrator rights or UAC prompts, and the browser dashboard is still available from the tray or with `--browser`. It keeps the native window lightweight (using Windows' own Microsoft Edge WebView2 Runtime instead of bundling Electron). Version 1.6.0 splits the dashboard into four tabs — **Now playing**, **Customize**, **Statistics** and **Logs** — so each part has room to breathe: Connections and Preferences are under Customize, listening counts under Statistics, and live diagnostics, recent log lines and Local data under Logs. Links like `#statistics` open a tab directly, a reload keeps the tab you were on, and the left/right arrow keys (plus Home and End) move between tabs. Version 1.5.0 adds optional local **Listening statistics** (plays, listening time, top artists and songs, a seven-day chart and recent history saved in `statistics.db`) and a live **Diagnostics** card to the dashboard, showing whether Spotify, lyrics, Discord and your last status update are working, with recent log lines and **Clear statistics**, **Clear logs** and **Reset everything** controls. Statistics start counting straight away and can be switched off at any time. Version 1.4.4 splits the old presets into two independent choices: **Activity card layout** (Lyric first or Song first) sets which line sits on top of the card, and **Member-list status text** (Song, Lyric or App name) sets what appears after *"Listening to…"* in server and DM member lists. Any combination works, the preview updates as soon as either choice changes, and existing choices upgrade to the same card they had before (Song stays song-first; Lyric and App name stay lyric-first). It keeps 1.4.3's clickable buttons in the dashboard preview and the note that Discord only shows activity buttons to other people, not on your own profile. It also keeps 1.4.2's standalone instrumental text and always-present **View in GitHub** button, everything from 1.4.1 — full lyrics up to Discord's 128-character field limit, no album hover text and safer busy-port handling — and from 1.4.0: a live Discord status preview, clickable links on both card lines, fixed card lines that never swap, updates spaced at least four seconds apart, actual Spotify track pages from the button and links, and artwork-only updates that never delay lyrics; older `details`/`state`/`name` configs are migrated automatically. It keeps the free-Spotify, no-login setup from 1.1.0, automatic fast-lyric grouping from 1.2.0, improved cover-art lookup from 1.2.2 and dashboard seeking from 1.3.0. Coming from 1.0.0, Lilt ignores the old Spotify Client ID and automatically deletes the old Spotify sign-in file (`secrets.json`).
 
 **How do I uninstall everything?**
 
-Close Lilt, delete `Lilt.exe`, and delete the folder `%APPDATA%\Lilt` (this removes your settings, statistics and log). If you like, also delete the Discord application you created in the Discord Developer Portal. For a fresh start without uninstalling, use **Reset everything** on the **Logs** tab under **Local data**.
+Quit Lilt from the tray icon (turn off **Start with Windows** there first if it was on), delete `Lilt.exe`, and delete the folder `%APPDATA%\Lilt` (this removes your settings, statistics and logs). You can also delete `%LOCALAPPDATA%\Lilt`, which is only Lilt's app cache and WebView2 profile; it is recreated when needed. If you like, also delete the Discord application you created in the Discord Developer Portal. For a fresh start without uninstalling, use **Reset everything** on the **Logs** tab under **Local data**.
 
 **Does Lilt collect data or send it anywhere?**
 
-No. Lilt has no accounts, servers or analytics. It talks only to LRCLIB (song details to find lyrics), Deezer (title and artist to look for cover art and match the song for its Spotify page), Apple's iTunes Search API (title and artist for cover art), BiniLink (the matched song's ISRC or Deezer track ID, to look up its Spotify track ID) and your local Discord app. It never contacts Spotify's servers and has no Spotify login. A local plain-text log (`%APPDATA%\Lilt\lilt.log`, rotated to `lilt.log.old`) records startup messages, the songs Lilt sees and lookup results to help with troubleshooting; it is never uploaded. Optional listening statistics stay in `%APPDATA%\Lilt\statistics.db` on this PC only, recording can be switched off, and both can be cleared from the dashboard (see [Clearing your local data](#everyday-use)) or by deleting the files while Lilt is stopped.
+No. Lilt has no accounts, servers or analytics. It talks only to LRCLIB (song details to find lyrics), Deezer (title and artist to look for cover art and match the song for its Spotify page), Apple's iTunes Search API (title and artist for cover art), BiniLink (the matched song's ISRC or Deezer track ID, to look up its Spotify track ID) and your local Discord app. It never contacts Spotify's servers and has no Spotify login. Local plain-text logs (`%APPDATA%\Lilt\lilt.log` and `host.log`, rotated to `.old`) record startup messages, the songs Lilt sees, tray actions and lookup results to help with troubleshooting; they are never uploaded. Optional listening statistics stay in `%APPDATA%\Lilt\statistics.db` on this PC only, recording can be switched off, and everything can be cleared from the dashboard (see [Clearing your local data](#everyday-use)) or by deleting the files while Lilt is stopped. `%LOCALAPPDATA%\Lilt` holds only extracted app/runtime files and the WebView2 profile — no account, no cloud sync, no telemetry. The desktop window shows Lilt's own local page in the Microsoft Edge WebView2 Runtime already on Windows and never loads remote code into it.
 
 **Is there a Mac or Linux version?**
 
@@ -262,7 +280,8 @@ Not right now — Lilt is a Windows 10/11 app.
 
 ## Setup checklist
 
-- [ ] `Lilt.exe` downloaded, started, and the dashboard opens at <http://127.0.0.1:43820>
+- [ ] `Lilt.exe` downloaded and started; the **Lilt window** opens with its own taskbar icon and a Lilt icon is in the system tray (no console window)
+- [ ] *(Optional)* Closing the window hides Lilt to the tray; **Quit Lilt** from the tray stops it cleanly (`Lilt.exe --quit` also works)
 - [ ] Discord application created and its **Application ID** saved in Lilt
 - [ ] Discord desktop app open, **activity sharing** on, Spotify's own status off
 - [ ] **Test Discord status** appeared on your Discord profile
