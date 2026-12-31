@@ -1,0 +1,61 @@
+name: Bug report
+description: Something in Lilt is broken or behaves unexpectedly.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please do not use this form for security vulnerabilities — follow [SECURITY.md](https://github.com/ady-exe/lilt/blob/main/SECURITY.md) instead.
+  - type: input
+    id: version
+    attributes:
+      label: Lilt version
+      description: Shown in the dashboard footer or Settings.
+      placeholder: "2.4.5"
+    validations:
+      required: true
+  - type: dropdown
+    id: windows
+    attributes:
+      label: Windows version
+      options:
+        - Windows 11
+        - Windows 10
+        - Windows 10/11 in a VM or remote desktop
+        - Other (mention below)
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened?
+      description: What did you expect, and what did Lilt do instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Start Spotify and play ...
+        2. Open ...
+        3. See ...
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics or logs (optional)
+      description: Relevant lines from `%APPDATA%\Lilt\lilt.log` or `host.log`; trim anything private (song titles, local paths).
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I am using the latest release from https://github.com/ady-exe/lilt/releases.
+          required: true
+        - label: I searched existing issues and did not find this problem.
+          required: true
+        - label: This is not a security vulnerability (those go through SECURITY.md).
+          required: true

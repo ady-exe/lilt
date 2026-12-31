@@ -1,11 +1,12 @@
 # What's coming next?
 
-Lilt 2.4.4 is out now. It hardens the artwork side of the mini-player and track notifications and adds a repeatable widget stress benchmark to the source repository:
+Lilt 2.4.5 is out now. It closes the remaining items from the 2.4.4 review:
 
-- **Owned artwork bitmaps** - the mini-player and notification each own their displayed cover, so cache eviction can never dispose an image mid-paint; evicted and replaced bitmaps are disposed straight away.
-- **Bounded failure memory** - failed artwork URLs are kept in a fixed 64-entry set instead of growing forever during long sessions.
-- **Hardened cover downloads** - redirects are followed manually and must stay on HTTPS (at most three hops); images over 4096 px per side or 16 million pixels are rejected before scaling, with the existing 6 MB download cap and 5 s timeouts.
-- **Widget benchmark** - `npm run widget-benchmark` runs isolated open/close cycles, a visible mini-player soak and real track changes, sampling memory, CPU, handles and GDI/USER objects (`--soak-seconds 1800 --track-changes 100` for the long run).
+- **Image limits before decoding** - dimensions are read from PNG, GIF, BMP and JPEG headers before GDI+ decodes the image; anything over 4096 px per side or 16 million pixels is rejected, with a post-decode fallback for other formats.
+- **Failed artwork retries and LRU** - failed artwork URLs expire after five minutes (still capped at 64), and the 8-entry cover cache is now a true LRU; temporary network errors no longer hide a cover for the whole session.
+- **Mixed-DPI refresh** - the mini-player and notification rescale their layout, fonts and rounded region when moved to a monitor with different display scaling, and the mini-player clamps back inside the working area.
+- **Signed in-app updates** - releases publish `SHA256SUMS.txt.sig`, an Ed25519 signature over `SHA256SUMS.txt` verified with the public key embedded in the app (key id `462b9d69151dd697`). Missing, tampered or wrong-key manifests are refused before any download is installed. `Lilt.exe` itself is still not Authenticode-signed.
+- **Real C# tests and unattended soak** - `npm test` now compiles and runs C# artwork policy tests on Windows CI (206 tests in 23 files); `npm run widget-benchmark -- --isolated-desktop` runs long soaks on a separate Windows desktop. A 2.4.5 run with 20 open/close cycles, a 30-minute mini-player soak and 110 real track changes completed with 110 notifications and steady host growth of +6 GDI objects, +13 handles and +9.1 MB private WS; the Node backend reached about 41 MB private WS under its 80 MB cap.
 - **No visual changes** - 2.4.3's centred controls, full-width progress bar and roomier 368×96 notification are kept, still theme-matched to the accent colour chosen in **Customize -> Appearance** (Coral, Violet, Mint, Amber or Sky).
 
 The 2.4.x line as a whole adds the tray-first quality-of-life features:
@@ -17,12 +18,12 @@ The 2.4.x line as a whole adds the tray-first quality-of-life features:
 - **Appearance options** - five accent colours (Coral default, Violet, Mint, Amber, Sky), Comfortable or Compact density, an **Animate artwork** switch for a gentle cover float while music plays, and **Reduce motion**. Sensible coral/comfortable defaults are kept.
 - **Track-change notifications** - an optional native bottom-right notification with artwork, title and artist whenever a new song starts. It never takes focus, closes itself after about six seconds and opens Lilt when clicked.
 
-`Lilt.exe` stays under 100 MB (about 93 MB) and the RAM/CPU targets still hold with the new options off (measured on 2.4.4):
+`Lilt.exe` stays under 100 MB (about 93 MB) and the RAM/CPU targets still hold with the new options off (measured on 2.4.5):
 
-- **Dashboard open:** 104.7 MB private working set (184.8 MB private, 397.4 MB working set, 3.34% of one CPU core) - under the 120 MB target.
-- **Tray after 3 minutes:** 49.0 MB private working set (under 55 MB), 0.55% of one core (under 1%).
-- **Tray fresh:** 44.0 MB private working set, 0.80% of one core.
-- **Media helper:** 31.1–32.3 MB working set / 16.6–17.9 MB private bytes across all states; Node backend 55.3–59.2 MB working set.
+- **Dashboard open:** 109.3 MB private working set (192.2 MB private, 424.6 MB working set, 3.98% of one CPU core) - under the 120 MB target.
+- **Tray after 3 minutes:** 50.9 MB private working set (under 55 MB), 0.61% of one core (under 1%).
+- **Tray fresh:** 42.7 MB private working set, 0.69% of one core.
+- **Media helper:** 28.8–30.6 MB working set / 14.5–16.2 MB private bytes across all states; Node backend 56.1–62.9 MB working set.
 
 All new options are off by default and created lazily only when used, so a tray-only Lilt does not pay for them. With the mini-player visible the host process stayed around 34–35 MB private in testing. The Node backend runs with an 80 MB V8 old-space cap so its heap stays flat in long tray sessions. The dashboard still uses one software-rendered WebView2 process (`--single-process --disable-gpu`, SmartScreen enabled) and no blur/backdrop layers; the artwork float is a single transform animation that **Reduce motion** disables.
 
@@ -30,12 +31,12 @@ All new options are off by default and created lazily only when used, so a tray-
 
 Still on the wishlist:
 
-- Longer soaks (the default widget benchmark uses a 30-second visible soak and the tray benchmark a 3-minute soak; both accept longer runs) and the same benchmarks on more Windows configurations.
-- Optional code signing or an independently signed update manifest; `SHA256SUMS.txt` from the same GitHub release detects corruption but is not a publisher signature.
+- Longer real-world soaks (the tray benchmark covers 3 minutes; the widget benchmark supports long isolated-desktop runs) and the same benchmarks on more Windows configurations.
+- Authenticode code signing of `Lilt.exe` itself. In-app updates are now protected by the Ed25519-signed `SHA256SUMS.txt.sig` manifest since 2.4.5, but Windows SmartScreen still treats a fresh manual download as unsigned until a code-signing certificate is used.
 - Windows niceties: remember the main window's size and position, remember where the mini-player was dragged, more shortcut choices (for example single-modifier combos with a warning), and other small desktop touches.
 - macOS support
 - Linux support
-- More Discord RPC styling options (statistics and diagnostics in 1.5.0; the tabbed dashboard in 1.6.0; the native desktop app in 2.0.0; the visual refresh in 2.1.0; playback controls, Settings, in-app updates and data safety in 2.2.0; security/updater/memory fixes in 2.2.1; tour and memory/CPU targets in 2.3.0; mini-player, tray controls, shortcuts, notifications, recently played artwork and appearance options in 2.4.0; accent-matched, redesigned mini-player in 2.4.1; smaller play/pause button spacing fix in 2.4.2; layout, progress bar and notification polish in 2.4.3; artwork ownership, download hardening and widget benchmark in 2.4.4)
+- More Discord RPC styling options (statistics and diagnostics in 1.5.0; the tabbed dashboard in 1.6.0; the native desktop app in 2.0.0; the visual refresh in 2.1.0; playback controls, Settings, in-app updates and data safety in 2.2.0; security/updater/memory fixes in 2.2.1; tour and memory/CPU targets in 2.3.0; mini-player, tray controls, shortcuts, notifications, recently played artwork and appearance options in 2.4.0; accent-matched, redesigned mini-player in 2.4.1; smaller play/pause button spacing fix in 2.4.2; layout, progress bar and notification polish in 2.4.3; artwork ownership, download hardening and widget benchmark in 2.4.4; pre-decode artwork limits, DPI refresh, signed updates and C# policy tests in 2.4.5)
 - Anything else you'd like to see
 
 If you have any suggestions, please reach out or open an issue — I'm in love with this project and have already received a bunch of feedback!
