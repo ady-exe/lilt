@@ -18,9 +18,9 @@ Please do not include real Discord tokens, other people's data, or unnecessary p
 
 ## Supported versions
 
-Security fixes target the latest release on this repository's [releases page](https://github.com/ady-exe/lilt/releases). Starting with **2.4.5**, in-app updates verify a `SHA256SUMS.txt.sig` manifest signed with the Ed25519 release key embedded in the app (key id `462b9d69151dd697`). Older releases only checked `SHA256SUMS.txt` from the same GitHub release.
+Security fixes target the latest release on this repository's [releases page](https://github.com/ady-exe/lilt/releases). Starting with **2.4.5**, releases include a `SHA256SUMS.txt.sig` manifest signed with the Ed25519 release key embedded in the app (key id `462b9d69151dd697`). Windows in-app updates verify it before installing; Linux updates are manual downloads verified by the same signed checksum file. Older releases only checked `SHA256SUMS.txt` from the same GitHub release.
 
-`Lilt.exe` is not Authenticode-signed yet, so Windows SmartScreen may still warn about a fresh download. The signed update manifest protects the in-app update path; it does not replace Windows code signing.
+`Lilt.exe` is not Authenticode-signed yet, so Windows SmartScreen may still warn about a fresh download. The Linux tarball is also unsigned; verify its SHA-256 against `SHA256SUMS.txt`. The signed update manifest protects the in-app update path; it does not replace code signing.
 
 ## Scope
 
@@ -28,6 +28,7 @@ In scope:
 
 - `Lilt.exe` and the embedded `LiltBackend.exe`, `LiltMedia.exe` and WebView2 loading,
 - the local dashboard HTTP server and its API,
+- the Linux MPRIS helper (`lilt-media`), launcher and installer scripts,
 - update download and signature verification,
 - artwork download and parsing in the native mini-player and track-change notifications,
 - local data, statistics and backup handling.

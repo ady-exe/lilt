@@ -1,13 +1,14 @@
 # What's coming next?
 
-Lilt 2.4.5 is out now. It closes the remaining items from the 2.4.4 review:
+Lilt 2.5.0 is out now. It adds **Linux support (x86_64)** alongside the Windows app:
 
-- **Image limits before decoding** - dimensions are read from PNG, GIF, BMP and JPEG headers before GDI+ decodes the image; anything over 4096 px per side or 16 million pixels is rejected, with a post-decode fallback for other formats.
-- **Failed artwork retries and LRU** - failed artwork URLs expire after five minutes (still capped at 64), and the 8-entry cover cache is now a true LRU; temporary network errors no longer hide a cover for the whole session.
-- **Mixed-DPI refresh** - the mini-player and notification rescale their layout, fonts and rounded region when moved to a monitor with different display scaling, and the mini-player clamps back inside the working area.
-- **Signed in-app updates** - releases publish `SHA256SUMS.txt.sig`, an Ed25519 signature over `SHA256SUMS.txt` verified with the public key embedded in the app (key id `462b9d69151dd697`). Missing, tampered or wrong-key manifests are refused before any download is installed. `Lilt.exe` itself is still not Authenticode-signed.
-- **Real C# tests and unattended soak** - `npm test` now compiles and runs C# artwork policy tests on Windows CI (206 tests in 23 files); `npm run widget-benchmark -- --isolated-desktop` runs long soaks on a separate Windows desktop. A 2.4.5 run with 20 open/close cycles, a 30-minute mini-player soak and 110 real track changes completed with 110 notifications and steady host growth of +6 GDI objects, +13 handles and +9.1 MB private WS; the Node backend reached about 41 MB private WS under its 80 MB cap.
-- **No visual changes** - 2.4.3's centred controls, full-width progress bar and roomier 368×96 notification are kept, still theme-matched to the accent colour chosen in **Customize -> Appearance** (Coral, Violet, Mint, Amber or Sky).
+- **Linux playback through MPRIS** - a native C/GIO helper (`lilt-media`) reads the Spotify desktop app over D-Bus with the same 200 ms JSON sample protocol as Windows, including play/pause, next, previous and `SetPosition` seeking. It recovers when Spotify restarts.
+- **Linux package and installer** - `Lilt-linux-x64.tar.gz` contains a single-file Node 24 binary, the MPRIS helper, a `lilt` launcher, desktop entry/icon, per-user `install.sh`/`uninstall.sh` and licences. `./install.sh` installs to `~/.local/share/lilt` and `~/.local/bin/lilt` without root.
+- **Browser dashboard + Linux autostart** - on Linux Lilt opens its existing dashboard in your default browser. **Start with Linux** writes `~/.config/autostart/lilt.desktop` (`lilt --no-open`), `lilt` reopens the running dashboard, and `lilt --stop` shuts down cleanly.
+- **Manual Linux updates** - update checks still report newer releases and link to the release page; the Windows in-app Download/Restart buttons are hidden (`manualOnly`).
+- **Verified by Ubuntu CI** - the workflow runs the unit suite under `dbus-run-session`, builds the MPRIS helper, runs an integration test against a mock D-Bus MPRIS service, builds the Linux package and smoke-tests the packaged binary/API. Not yet tested on a physical Linux desktop with real Spotify/Discord.
+- **Linux limits** - the native window, tray icon, mini-player, track-change notifications, global shortcuts and in-app self-updating remain Windows-only for now.
+- **Windows unchanged** - the Windows app keeps all 2.4.x features and targets (measured on 2.5.0: 43.8 MB fresh tray, 48.3 MB after the 3-minute soak, 103.1 MB dashboard open, under 0.8% tray CPU).
 
 The 2.4.x line as a whole adds the tray-first quality-of-life features:
 
@@ -18,12 +19,13 @@ The 2.4.x line as a whole adds the tray-first quality-of-life features:
 - **Appearance options** - five accent colours (Coral default, Violet, Mint, Amber, Sky), Comfortable or Compact density, an **Animate artwork** switch for a gentle cover float while music plays, and **Reduce motion**. Sensible coral/comfortable defaults are kept.
 - **Track-change notifications** - an optional native bottom-right notification with artwork, title and artist whenever a new song starts. It never takes focus, closes itself after about six seconds and opens Lilt when clicked.
 
-`Lilt.exe` stays under 100 MB (about 93 MB) and the RAM/CPU targets still hold with the new options off (measured on 2.4.5):
+`Lilt.exe` stays under 100 MB (about 93 MB) and the Windows RAM/CPU targets still hold with the new options off (measured on 2.5.0):
 
-- **Dashboard open:** 109.3 MB private working set (192.2 MB private, 424.6 MB working set, 3.98% of one CPU core) - under the 120 MB target.
-- **Tray after 3 minutes:** 50.9 MB private working set (under 55 MB), 0.61% of one core (under 1%).
-- **Tray fresh:** 42.7 MB private working set, 0.69% of one core.
-- **Media helper:** 28.8–30.6 MB working set / 14.5–16.2 MB private bytes across all states; Node backend 56.1–62.9 MB working set.
+- **Dashboard open:** 103.1 MB private working set (184.3 MB private, 490.1 MB working set, 3.01% of one CPU core) - under the 120 MB target.
+- **Tray after 3 minutes:** 48.3 MB private working set (under 55 MB), 0.48% of one core (under 1%).
+- **Tray fresh:** 43.8 MB private working set, 0.77% of one core.
+- **Media helper:** 30.1–30.9 MB working set / 15.2–16.4 MB private bytes across all states; Node backend 61.6–64.8 MB working set.
+- The Linux tarball has not been memory-benchmarked on physical hardware; Linux CI verifies build, helper, API and stop behaviour only.
 
 All new options are off by default and created lazily only when used, so a tray-only Lilt does not pay for them. With the mini-player visible the host process stayed around 34–35 MB private in testing. The Node backend runs with an 80 MB V8 old-space cap so its heap stays flat in long tray sessions. The dashboard still uses one software-rendered WebView2 process (`--single-process --disable-gpu`, SmartScreen enabled) and no blur/backdrop layers; the artwork float is a single transform animation that **Reduce motion** disables.
 
@@ -35,8 +37,8 @@ Still on the wishlist:
 - Authenticode code signing of `Lilt.exe` itself. In-app updates are now protected by the Ed25519-signed `SHA256SUMS.txt.sig` manifest since 2.4.5, but Windows SmartScreen still treats a fresh manual download as unsigned until a code-signing certificate is used.
 - Windows niceties: remember the main window's size and position, remember where the mini-player was dragged, more shortcut choices (for example single-modifier combos with a warning), and other small desktop touches.
 - macOS support
-- Linux support
-- More Discord RPC styling options (statistics and diagnostics in 1.5.0; the tabbed dashboard in 1.6.0; the native desktop app in 2.0.0; the visual refresh in 2.1.0; playback controls, Settings, in-app updates and data safety in 2.2.0; security/updater/memory fixes in 2.2.1; tour and memory/CPU targets in 2.3.0; mini-player, tray controls, shortcuts, notifications, recently played artwork and appearance options in 2.4.0; accent-matched, redesigned mini-player in 2.4.1; smaller play/pause button spacing fix in 2.4.2; layout, progress bar and notification polish in 2.4.3; artwork ownership, download hardening and widget benchmark in 2.4.4; pre-decode artwork limits, DPI refresh, signed updates and C# policy tests in 2.4.5)
+- Linux native desktop extras: a tray icon, mini-player, track notifications, global shortcuts and in-app self-update are not in the Linux browser-dashboard build yet; a physical Linux desktop test with real Spotify/Discord and memory benchmarks are still needed.
+- More Discord RPC styling options (statistics and diagnostics in 1.5.0; the tabbed dashboard in 1.6.0; the native desktop app in 2.0.0; the visual refresh in 2.1.0; playback controls, Settings, in-app updates and data safety in 2.2.0; security/updater/memory fixes in 2.2.1; tour and memory/CPU targets in 2.3.0; mini-player, tray controls, shortcuts, notifications, recently played artwork and appearance options in 2.4.0; accent-matched, redesigned mini-player in 2.4.1; smaller play/pause button spacing fix in 2.4.2; layout, progress bar and notification polish in 2.4.3; artwork ownership, download hardening and widget benchmark in 2.4.4; pre-decode artwork limits, DPI refresh, signed updates and C# policy tests in 2.4.5; Linux MPRIS helper, package, autostart and CI in 2.5.0)
 - Anything else you'd like to see
 
 If you have any suggestions, please reach out or open an issue — I'm in love with this project and have already received a bunch of feedback!
